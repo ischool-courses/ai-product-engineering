@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Product Engineering with Claude · iSchool Roadmap</title>
+<style>
+/* VOICE: confident, youthful, iSchool — a course catalogue that feels like a launch.
+   IDEA: a roadmap — a brand swoosh path that runs from idea to finished product/film.
+   PICTURE: iSchool library illustrations travelling along a dotted route on a blue field.
+   COLOUR and TYPE: Blue 60 / Orange 30 / Yellow 10 on white & Ice; Somar Rounded (EN + AR).
+   LAYOUT: blue header + hero band, light sections, paired cards, level tabs on course pages. */
+@font-face{font-family:"Somar Rounded";font-weight:400;src:url(assets/SomarRounded-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:500;src:url(assets/SomarRounded-Medium.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:600;src:url(assets/SomarRounded-SemiBold.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Somar Rounded";font-weight:700;src:url(assets/SomarRounded-Bold.ttf) format("truetype");font-display:swap}
+:root{color-scheme:light dark;--blue:#056FEC;--deep:#043FAD;--sky:#05ACFF;--orange:#FF7F1C;--yellow:#FFD700;--navy:#1F2A55;
+--bg:light-dark(#FFFFFF,#0E1838);--alt:light-dark(#F7FAFF,#131F45);--card:light-dark(#FFFFFF,#1A2752);--ink:light-dark(#1F2A55,#EEF4FF);--mute:light-dark(#597587,#A9BDD6);--line:light-dark(#E6EDF1,#2A3A6B);--chip:light-dark(#EAF3FF,#22336A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scroll-behavior:smooth;scrollbar-color:var(--blue) var(--alt)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Somar Rounded","Tajawal",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,42px)}h3{font-size:20px}p{margin:0}
+a{color:inherit}button{font:inherit;cursor:pointer}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.alt{background:var(--alt)}
+.lbl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--blue);background:var(--chip);padding:6px 14px;border-radius:999px}
+.sh{max-width:720px;margin-bottom:36px;display:grid;gap:14px;justify-items:start}.sh p{color:var(--mute);font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 24px;border-radius:999px;border:2px solid transparent;font-size:15px;font-weight:500;text-decoration:none;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--deep)}
+.b-orange{background:var(--orange);color:#fff}.b-orange:hover{background:#E66A0A}
+.b-ghost{border-color:rgba(255,255,255,.7);color:#fff;background:transparent}.b-ghost:hover{background:rgba(255,255,255,.12)}
+.b-line{border-color:var(--blue);color:var(--blue);background:transparent}.b-line:hover{background:var(--chip)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.grid2.one{grid-template-columns:minmax(0,1fr)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+[dir=rtl] .arr{transform:scaleX(-1)}
+[dir=rtl] .hero h1{font-size:clamp(34px,4.6vw,54px);line-height:1.25}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.12)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:none}
+.top .logo img{height:34px;display:block}
+.nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.nav button{background:none;border:0;color:#fff;font-weight:500;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px}
+.nav button:hover{background:rgba(255,255,255,.14)}
+.nav .lang{background:#fff;color:var(--blue);font-weight:600}
+.nav .lang:hover{background:var(--yellow);color:var(--navy)}
+@media(max-width:520px){.nav .hide-s{display:none}.top .logo img{height:26px}.nav{flex-wrap:nowrap;gap:2px}.nav button{padding:8px 10px;font-size:14px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#home" aria-label="iSchool home"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"></a>
+  <nav class="nav">
+    <button class="hide-s" data-course id="navCourses">The course</button>
+    <button id="navCar" data-car>Careers</button>
+    <button id="navFaq" data-faq>FAQ</button>
+    <button class="lang" id="langBtn" aria-label="Switch language">عربي</button>
+  </nav>
+</div></header>
+
+<main id="app" aria-live="polite"></main>
+
+<style>
+.foot{background:var(--deep);color:#fff;padding:40px max(5vw,16px)}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+.foot img{height:30px;display:block}.fnav{display:flex;flex-wrap:wrap;gap:4px 18px}.fnav a{color:#fff;opacity:.85;text-decoration:none;font-size:14px;font-weight:500;padding:10px 0}.fnav a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}.foot p{opacity:.8;font-size:14px}
+</style>
+<footer class="foot"><div class="wrap"><img src="assets/iSchool_Logo_W.svg" alt="iSchool"><nav class="fnav" id="fnav" aria-label="Footer"></nav><p id="footTxt">© 2026 iSchool · AI Courses Roadmap</p></div></footer>
+
+<style>
+/* hero */
+.hero{background:var(--blue);color:#fff;padding:clamp(40px,6vw,88px) max(5vw,16px) clamp(56px,7vw,104px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(38px,5.6vw,64px);line-height:1.2}
+.hero .eb{display:inline-block;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-weight:500;font-size:14px;margin-bottom:18px}
+.hero .lead{font-size:18px;opacity:.92;margin:18px 0 26px;max-width:560px}
+.hl{background:var(--orange);border-radius:14px;padding:0 .18em;-webkit-box-decoration-break:clone;box-decoration-break:clone;box-shadow:0 4px 0 #C76316}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
+.opt{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:18px}
+.opt b{display:block;font-weight:600;font-size:17px;margin-bottom:4px}.opt span{font-size:14px;opacity:.88}
+.opt.star{background:#fff;color:var(--navy);border-color:#fff}.opt.star b{color:var(--blue)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.map{position:relative;aspect-ratio:1/1;max-width:540px;width:100%;justify-self:center}
+.map svg.route{position:absolute;inset:0;width:100%;height:100%}
+.stop{position:absolute;width:31%;display:grid;justify-items:center;gap:8px;text-align:center}
+.stop .disc{width:100%;aspect-ratio:1;background:#fff;border-radius:50%;display:grid;place-items:center;box-shadow:0 10px 0 rgba(4,63,173,.45)}
+.stop img{width:62%;height:62%;object-fit:contain}
+.stop small{font-weight:600;font-size:14px;background:var(--deep);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.stop.s1{inset-inline-start:0;top:4%}.stop.s2{inset-inline-end:0;top:30%}.stop.s3{inset-inline-start:12%;bottom:0}
+.stop.s2 .disc{background:var(--yellow)}
+@keyframes floaty{50%{transform:translateY(-8px)}}.stop .disc{animation:floaty 5s ease-in-out infinite}.stop.s2 .disc{animation-delay:-1.6s}.stop.s3 .disc{animation-delay:-3.2s}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.map{max-width:400px}}
+@media(max-width:480px){.opts{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* quiz */
+.quiz{max-width:760px;margin:0 auto}
+.qbar{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 22px}.qbar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .3s}
+.qmeta{font-size:14px;color:var(--mute);font-weight:500}
+.qq{font-size:clamp(20px,2.6vw,26px);font-weight:600;margin-bottom:20px}
+.ans{display:grid;gap:12px}
+.ans button{display:flex;gap:14px;align-items:center;text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 18px;color:var(--ink);font-size:16px;min-height:64px}
+.ans button:hover{border-color:var(--blue);background:var(--chip)}
+.ans .k{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-weight:600}
+.res{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:center}
+.res img{width:120px;height:120px}.res h3{font-size:26px;margin:6px 0 8px}.res p{color:var(--mute);margin-bottom:18px}
+.qback{background:none;border:0;color:var(--blue);font-weight:500;min-height:44px;padding:0;margin-top:14px}
+@media(max-width:560px){.res{grid-template-columns:1fr}.res img{width:96px;height:96px}}
+</style>
+
+<style>
+/* method */
+.meth{display:grid;gap:22px}
+.mrow h3{font-size:18px;margin-bottom:10px;display:flex;gap:10px;align-items:center}
+.mbar{display:grid;grid-template-columns:2fr 6fr 2fr;gap:8px}
+.mseg{border-radius:16px;padding:14px 16px;color:#fff;min-height:84px;display:grid;align-content:space-between}
+.mseg b{font-size:26px;font-weight:700;line-height:1}.mseg span{font-size:14px;line-height:1.35}
+.m1{background:var(--navy)}.m2{background:var(--blue)}.m3{background:var(--orange)}
+:root[data-theme=dark] .m1{background:#2E3E78}
+.mnote{display:flex;flex-wrap:wrap;gap:10px 28px;color:var(--mute);font-size:15px;margin-top:6px}
+.mnote b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.mbar{grid-template-columns:1fr}.mseg{min-height:0;grid-template-columns:auto 1fr;gap:12px;align-items:center}}
+</style>
+
+<style>
+/* tracks + tools */
+.track{display:grid;grid-template-rows:auto auto 1fr auto;gap:14px;position:relative;overflow:hidden}
+.track .ill{width:112px;height:112px;position:absolute;inset-inline-end:20px;top:20px}
+.track .tag{font-size:13px;font-weight:600;color:var(--orange);letter-spacing:.01em}
+.track h3{font-size:clamp(22px,2.4vw,28px);padding-inline-end:120px}
+.track .sub{color:var(--mute);padding-inline-end:110px}
+.lvls{display:grid;gap:10px;margin:6px 0}
+.lv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;font-size:15px}
+.lv i{font-style:normal;font-weight:600;font-size:13px;background:var(--blue);color:#fff;border-radius:999px;padding:3px 10px;white-space:nowrap;margin-top:2px}
+.lv:nth-child(2) i{background:var(--sky)}.lv:nth-child(3) i{background:var(--orange)}
+.tool{display:grid;gap:14px}
+.tool .logos{display:flex;flex-wrap:wrap;gap:12px}
+.lg{margin:0;display:grid;justify-items:center;gap:8px;width:96px}
+.lg span{width:80px;height:80px;border-radius:22px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;box-shadow:0 6px 0 var(--chip);color:#000}
+.lg svg{width:44px;height:44px}
+.lg figcaption{font-size:13px;font-weight:600;color:var(--mute);text-align:center;line-height:1.2}
+
+.tool .badge{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:700;color:#fff;font-size:20px}
+.tool ul{margin:0;padding-inline-start:20px;display:grid;gap:6px}
+.tool .bf{border-top:1px solid var(--line);padding-top:12px;font-size:15px;color:var(--mute)}.tool .bf b{color:var(--ink);font-weight:600}
+.cta{background:var(--blue);color:#fff;border-radius:32px;padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.cta img{width:160px;height:160px;background:#fff;border-radius:50%;padding:26px;box-shadow:0 10px 0 var(--deep);animation:floaty 5s ease-in-out infinite}.cta p{opacity:.9;margin:10px 0 22px;font-size:17px}
+@media(max-width:640px){.cta{grid-template-columns:1fr}.cta img{width:112px;height:112px;padding:18px;order:-1}.track h3,.track .sub{padding-inline-end:84px}.track .ill{width:76px;height:76px}}
+</style>
+
+<style>
+/* course page */
+.chero{background:var(--blue);color:#fff;padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.chero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:center}
+.crumb{display:flex;gap:8px;flex-wrap:wrap;font-size:14px;margin-bottom:16px}.crumb button{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;padding:6px 14px;min-height:36px}
+.crumb span{background:var(--orange);border-radius:999px;padding:6px 14px}
+.chero h1{font-size:clamp(32px,4.8vw,56px);line-height:1.06}
+.chero .sub{font-size:19px;font-weight:500;margin:14px 0 12px;color:var(--yellow)}
+.chero .intro{opacity:.92;max-width:640px;font-size:17px}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+.chero .art{background:#fff;border-radius:32px;aspect-ratio:1;display:grid;place-items:center;max-width:320px;justify-self:center;width:100%;box-shadow:0 14px 0 var(--deep)}
+.chero .art img{width:66%;height:66%}
+@media(max-width:760px){.chero .wrap{grid-template-columns:1fr}.chero .art{max-width:120px;border-radius:24px;box-shadow:0 8px 0 var(--deep);justify-self:start;order:-1}}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.tl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;display:grid;gap:4px}
+.tl b{font-weight:600}.tl span{font-size:14px;color:var(--mute);line-height:1.45}
+.concepts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;counter-reset:c}
+.cc{border-radius:20px;padding:22px;background:var(--blue);color:#fff;display:grid;gap:8px}
+.cc:nth-child(2){background:var(--deep)}.cc:nth-child(3){background:var(--orange)}.cc:nth-child(4){background:var(--sky)}
+.cc b{font-size:18px;font-weight:600;line-height:1.25}.cc span{font-size:14px;opacity:.92}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:24px}
+.sk h3{display:flex;gap:10px;align-items:center;margin-bottom:16px}.sk h3 img{width:36px;height:36px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sk li{background:var(--alt);border-radius:14px;padding:12px 14px;font-size:15px;font-weight:500;line-height:1.35}
+@media(max-width:480px){.sk ul{grid-template-columns:1fr}}
+.road{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
+.road button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:16px 18px;color:var(--ink);display:grid;gap:4px;min-height:44px}
+.road button small{font-size:13px;font-weight:600;color:var(--mute)}.road button b{font-weight:600;font-size:16px;line-height:1.3}
+.road button[aria-selected=true]{border-color:var(--blue);background:var(--blue);color:#fff}.road button[aria-selected=true] small{color:var(--yellow)}
+@media(max-width:700px){.road{grid-template-columns:1fr}}
+.lvhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-bottom:24px;align-items:stretch}
+.lvhead .card{display:grid;gap:10px;align-content:start}
+.lvhead .proj{background:var(--orange);color:#fff;border:0}
+.proj h3{font-size:22px}.proj p{opacity:.95}.proj a{font-weight:600;color:#fff;overflow-wrap:anywhere}
+.proj .pl{display:grid;gap:10px;margin-top:4px}.proj .pi{background:rgba(255,255,255,.16);border-radius:14px;padding:10px 14px;font-size:15px}.proj .pi b{display:block;font-weight:600}
+@media(max-width:760px){.lvhead{grid-template-columns:1fr}}
+.sess{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.ss{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;display:grid;gap:10px;align-content:start}
+.ss .n{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.ss .n b{width:44px;height:44px;border-radius:14px;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:16px}
+.ss .n em{font-style:normal;font-size:13px;font-weight:600;color:var(--orange);text-align:end}
+.ss h4{margin:0;font-size:17px;font-weight:600;line-height:1.3}
+.ss p{font-size:15px;color:var(--mute)}
+.ss .out{font-size:14px;background:var(--alt);border-radius:12px;padding:8px 12px}.ss .out b{font-weight:600;color:var(--blue)}
+.ss .chips .chip{font-size:13px;padding:4px 10px}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:28px;align-items:center;background:var(--navy);color:#fff;border-radius:32px;padding:clamp(26px,4vw,48px)}
+:root[data-theme=dark] .cap{background:#22336A}
+.cap .k{color:var(--yellow);font-weight:600;font-size:14px}.cap h2{margin:8px 0 12px}.cap p{opacity:.9}
+.cap .chips{margin-top:18px}.cap .chip{background:rgba(255,255,255,.14);color:#fff}
+@media(max-width:700px){.cap{grid-template-columns:1fr}}
+
+.pm{display:grid;gap:12px;margin-bottom:6px}.pm.two{grid-template-columns:1fr 1fr}
+.pm figure{margin:0;display:grid;gap:6px}.pm figcaption{font-size:13px;font-weight:600;opacity:.95}
+.pm .fr{position:relative;border-radius:16px;overflow:hidden;background:#111;box-shadow:0 6px 0 rgba(0,0,0,.18)}
+.pm img{display:block;width:100%;height:auto}
+.pm .web .fr{background:#fff;padding-top:22px}.dots{position:absolute;top:7px;inset-inline-start:10px;display:flex;gap:5px}.dots b{width:8px;height:8px;border-radius:50%;background:#E6EDF1}.dots b:first-child{background:#FF5F57}.dots b:nth-child(2){background:#FFBD2E}.dots b:nth-child(3){background:#28C840}
+.pm .film .fr{aspect-ratio:16/9}.pm .film img,.capm.film img{height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}
+.pm figure.tall{width:100%;justify-items:center}.pm .tall .fr{width:220px;max-width:70%;aspect-ratio:300/530}.pm .tall img,.pm .film img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 12s ease-in-out infinite alternate}.pm .tall figcaption{text-align:center}
+.pm .film .fr::after,.pm .tall .fr::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 70%,rgba(0,0,0,.35))}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.12) translate(-2%,-2%)}}
+.capm{border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 0 rgba(0,0,0,.25)}.capm img{display:block;width:100%}.capm.film{aspect-ratio:16/9}
+@media(max-width:480px){.pm.two{grid-template-columns:1fr}}
+.tl{grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center}.tl .tlg{grid-row:span 2;width:56px;height:56px;border-radius:16px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:#000;box-shadow:0 4px 0 var(--chip)}.tl .tlg svg{width:30px;height:30px}
+.sk li{display:flex;align-items:center;gap:10px}.sk li img{width:34px;height:34px;flex:none}
+.tline{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:14px}
+.tline::before{content:"";position:absolute;top:10px;bottom:30px;inset-inline-start:calc(50% - 2px);width:4px;border-radius:4px;background:repeating-linear-gradient(var(--blue) 0 14px,transparent 14px 22px)}
+.ti{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center}
+.ti .node{grid-column:2;grid-row:1;justify-self:center;width:46px;height:46px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;display:grid;place-items:center;border:4px solid var(--bg);box-shadow:0 0 0 2px var(--blue);position:relative;z-index:1}
+.ti .box{grid-row:1;display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px}
+.ti.l .box{grid-column:1}.ti.r .box{grid-column:3}
+.ti .box img{width:48px;height:48px;flex:none}.ti h4{margin:0;font-size:16px;font-weight:600;line-height:1.3}.ti p{font-size:14px;color:var(--mute);margin-top:2px;line-height:1.4}
+.tend{display:grid;justify-items:center;position:relative;z-index:1}.tend button,.tend span{background:var(--yellow);color:var(--navy);border:0;border-radius:999px;padding:10px 20px;font-weight:600;min-height:44px;display:inline-flex;align-items:center;gap:8px}
+@media(min-width:761px){.ti+.ti{margin-top:-38px}}
+@media(max-width:760px){.tline::before{inset-inline-start:21px}.ti{grid-template-columns:46px minmax(0,1fr);gap:12px}.ti .node{grid-column:1}.ti.l .box,.ti.r .box{grid-column:2}.tend{justify-items:start}}
+.chero.wide .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
+.shot{position:relative;background:#fff;border-radius:18px;padding-top:34px;overflow:hidden;box-shadow:0 14px 0 var(--deep),0 30px 60px rgba(4,63,173,.35);transform:rotate(-1.2deg)}
+.shot .dots{top:12px;inset-inline-start:14px}.shot .url{position:absolute;top:8px;left:50%;transform:translateX(-50%);font-size:13px;color:#597587;background:#F1F5F9;border-radius:999px;padding:2px 14px;direction:ltr;white-space:nowrap}@media(max-width:480px){.shot .url{display:none}}
+.shot img{display:block;width:100%;height:auto}
+@media(max-width:760px){.chero.wide .wrap{grid-template-columns:1fr}.shot{transform:none}}
+.capx{background:var(--navy);color:#fff;border-radius:32px;padding:clamp(24px,4vw,48px);display:grid;gap:28px}
+:root[data-theme=dark] .capx{background:#22336A}
+.capxh{max-width:760px;display:grid;gap:10px}.capxh .k{color:var(--yellow);font-weight:600;font-size:14px}.capxh p{opacity:.9}
+.capxg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cl{background:#fff;color:var(--navy);border-radius:22px;overflow:hidden;display:grid;grid-template-rows:auto 1fr}
+.cl .fr{position:relative;padding-top:20px;background:#F1F5F9;border-bottom:1px solid #E6EDF1}.cl .dots{top:6px}.cl .fr img{display:block;width:100%;height:auto}
+.clb{padding:18px 20px 22px;display:grid;gap:8px;align-content:start}
+.lvb{font-size:13px;font-weight:600;color:var(--orange)}.cl h3{font-size:19px}.cl p{font-size:14.5px;color:#597587;line-height:1.5}
+.cl .chip{background:#EAF3FF;color:var(--navy);font-size:13px}.cl a{color:var(--blue);font-weight:600;font-size:14px;margin-top:4px}
+@media(max-width:900px){.capxg{grid-template-columns:1fr}}
+.capxt{display:flex;flex-wrap:wrap;gap:8px}.capxt button{min-height:44px;padding:8px 20px;border-radius:999px;border:2px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600}
+.capxt button[aria-selected=true]{background:var(--yellow);border-color:var(--yellow);color:var(--navy)}
+.cl.one{grid-template-rows:none;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:stretch}
+.cl.one .fr{border-bottom:0;border-inline-end:1px solid #E6EDF1;display:flex;flex-direction:column;justify-content:center}
+.cl.one .clb{padding:28px;gap:12px;align-content:center}.cl.one h3{font-size:clamp(22px,2.4vw,28px)}.cl.one p{font-size:16px}
+.pis{display:grid;gap:8px}.pis div{background:#F7FAFF;border:1px solid #E6EDF1;border-radius:14px;padding:10px 14px;font-size:14px;color:#597587}.pis b{display:block;color:var(--navy);font-weight:600}
+.cl.one .btn{justify-self:start;color:#fff;margin-top:4px}
+.pjt{display:flex;flex-wrap:wrap;gap:8px}.pjt button{display:grid;gap:0;text-align:start;min-height:44px;padding:7px 14px;border-radius:14px;border:1.5px solid #D7E3F4;background:#fff;color:var(--navy);cursor:pointer;font:inherit;transition:background .2s,border-color .2s}.pjt b{font-size:14px;font-weight:600}.pjt span{font-size:13px;color:#597587;unicode-bidi:isolate}.pjt button:hover{border-color:var(--blue)}.pjt button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}.pjt button[aria-selected=true] span{color:#DCEBFF}
+@media(max-width:860px){.cl.one{grid-template-columns:1fr}.cl.one .fr{border-inline-end:0;border-bottom:1px solid #E6EDF1}}
+.pl{position:relative;overflow:hidden;background:#000;aspect-ratio:16/9}.pl video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}.pl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shot.film{background:#0B1022;padding:12px 12px 14px}.shot.film .pl{border-radius:10px}.shot.film .pl img{animation:kb 14s ease-in-out infinite alternate}
+.play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);color:var(--orange);display:grid;place-items:center;font-size:24px;padding-inline-start:4px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.bar{position:absolute;left:14px;right:14px;bottom:12px;height:5px;border-radius:9px;background:rgba(255,255,255,.3)}.bar b{display:block;height:100%;width:38%;border-radius:9px;background:var(--orange);animation:prog 8s linear infinite}
+@keyframes prog{from{width:0}to{width:100%}}
+.cap2{display:block;color:#C9D6EA;font-size:13px;font-weight:600;margin-top:10px}
+.cl .fr.film{background:#0B1022;padding:16px;display:flex;flex-direction:column;justify-content:center;gap:10px}.cl .fr.film .pl{border-radius:12px}.cl .fr.film small{color:#C9D6EA;font-size:13px;font-weight:600}
+.cl .fr.film.tallf{align-items:center}.cl .fr.film.tallf .pl{aspect-ratio:300/530;width:min(260px,70%)}
+@media(prefers-reduced-motion:reduce){.bar b{width:38%}}
+/* PDF deck: 16:9 slides, same brand system */
+@page{size:1280px 720px;margin:0}
+body.pdfm{background:#fff}body.pdfm .top,body.pdfm .foot{display:none}
+.deck *{animation:none!important;transition:none!important}
+.sl{width:1280px;height:720px;position:relative;overflow:hidden;background:#fff;color:var(--navy);padding:44px 56px 64px;display:flex;flex-direction:column;break-after:page;page-break-after:always}
+.dh{display:grid;gap:10px;margin-bottom:18px}.dh .lbl{justify-self:start}.dh h2{font-size:30px;line-height:1.15;max-width:1050px}
+.dbody{flex:1;min-height:0}
+.dft{position:absolute;left:56px;right:56px;bottom:20px;display:flex;align-items:center;gap:16px;font-size:12px;color:#597587;border-top:1px solid #E6EDF1;padding-top:10px}.dft img{height:20px}.dft span:nth-child(2){flex:1}
+.cover{background:var(--blue);color:#fff;flex-direction:row;gap:44px;align-items:center;padding:52px 56px}
+.cvl{flex:1.05;display:grid;gap:16px;align-content:center}.cvr{flex:1}.cvlogo{height:40px;justify-self:start;margin-bottom:6px}
+.cover .eb{justify-self:start;background:rgba(255,255,255,.16);padding:6px 14px;border-radius:999px;font-weight:500;font-size:14px}
+.cover h1{font-size:46px;line-height:1.08}.cover .sub{color:var(--yellow);font-size:19px;font-weight:500}
+.cover .stats{display:flex;flex-wrap:wrap;gap:8px}.cover .stats span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.cvlink{display:flex;gap:14px;align-items:center;color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border-radius:18px;padding:10px 16px 10px 10px;justify-self:start;margin-top:6px}
+.cvlink img{width:76px;height:76px;background:#fff;border-radius:10px;padding:4px}.cvlink b{display:block;font-size:15px}.cvlink span{font-size:13px;opacity:.9}
+.cover .shot{transform:rotate(-1.2deg)}.cover .shot.film .pl img{animation:none}
+.dint{font-size:19px;line-height:1.6;color:#3c4f6b;max-width:1100px;margin-bottom:26px}
+.dsub{font-size:17px;font-weight:600;color:var(--blue);margin:4px 0 12px}
+.sl .mbar{margin-bottom:30px}.sl .mseg{min-height:104px;padding:18px 20px}.sl .mseg b{font-size:32px}.sl .mseg span{font-size:15px}
+.sl .concepts{grid-template-columns:repeat(4,1fr);gap:14px}.sl .cc{padding:22px 20px;min-height:150px;align-content:start}.sl .cc b{font-size:19px}.sl .cc span{font-size:14.5px;line-height:1.45}
+.dtk{display:grid;grid-template-columns:1fr 1.25fr;gap:30px}
+.dtools{display:grid;grid-template-columns:1fr 1fr;gap:14px}.sl .tl{padding:20px 16px;border-radius:18px}.sl .tl .tlg{width:56px;height:56px}.sl .tl b{font-size:16px}.sl .tl span{font-size:13.5px}
+.dskw{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.dsk ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}.dsk li{display:flex;gap:12px;align-items:center;background:#F7FAFF;border-radius:14px;padding:14px 14px;font-size:15px;font-weight:500;line-height:1.3}.dsk li img{width:36px;height:36px}
+.dlv{display:grid;grid-template-columns:1.45fr 1fr;gap:28px}
+.drole{font-weight:600;color:var(--orange);font-size:14px;margin:-6px 0 10px}
+.dses{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
+.dses li{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid #E6EDF1;border-radius:16px;padding:14px 12px;min-height:84px}
+.dses .node{flex:none;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.dses li:nth-child(n+5) .node{background:var(--orange)}
+.dses img{width:36px;height:36px;flex:none}.dses h4{margin:0;font-size:14px;font-weight:600;line-height:1.25}.dses p{font-size:12px;color:#597587;line-height:1.35;margin-top:2px}
+.dproj{background:var(--navy);color:#fff;border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:8px;min-height:0}
+.dproj .lvb{color:var(--yellow)}.dproj h3{font-size:20px}.dproj p{font-size:13.5px;opacity:.9;line-height:1.45}
+.dshot{position:relative;display:block;border-radius:14px;overflow:hidden;background:#0B1022}
+.dshot.web{background:#fff;padding-top:18px}.dshot.web .dots{top:5px}.dshot img{display:block;width:100%;height:auto}
+.dshot.film img{aspect-ratio:16/9;object-fit:cover}.dshot.tall{height:250px}.dshot.tall img{height:100%;width:auto;margin:0 auto}
+.dshot .play{width:54px;height:54px;font-size:20px}
+.dproj.hasx .dshot.film img{aspect-ratio:2/1}.dproj.hasx .dshot.tall{height:170px}.dproj.hasx .dshot.web img{max-height:150px;object-fit:cover;object-position:top}.dproj.hasx p{font-size:12.5px}.dproj.hasx{gap:6px}
+.dproj .chips .chip{background:rgba(255,255,255,.14);color:#fff;font-size:11.5px;padding:4px 10px}
+.dmore{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.1);border-radius:12px;padding:6px;color:#fff;text-decoration:none;font-size:12.5px}.dmore img{width:64px;height:36px;object-fit:cover;border-radius:8px;flex:none}.dmore b{display:block;font-size:13px}
+.dlink{margin-top:auto;display:grid;background:var(--orange);color:#fff;text-decoration:none;font-weight:600;border-radius:14px;padding:9px 14px;font-size:14px}.dlink small{font-weight:500;opacity:.9;font-size:11.5px}
+.dend{background:var(--navy);color:#fff;flex-direction:row;align-items:center;gap:48px;padding:56px}
+.dendl{flex:1;display:grid;gap:14px}.dendl .k{color:var(--yellow);font-weight:600}.dendl h2{font-size:38px}.dendl p{opacity:.9;font-size:16px;line-height:1.55}.dendl .chip{background:rgba(255,255,255,.14);color:#fff}
+.dqr{width:300px;background:#fff;color:var(--navy);border-radius:26px;padding:24px;display:grid;justify-items:center;gap:8px;text-align:center;text-decoration:none}
+.dqr img{width:200px;height:200px}.dqr b{font-size:17px}.dqr span{font-size:13px;color:#597587}.dqr small{font-size:12px;color:var(--blue);font-weight:600;direction:ltr}
+.endlogo{position:absolute;bottom:44px;inset-inline-start:56px;height:30px}
+.pdfbtn{margin-top:22px}
+
+.fqh .fqw{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+.fqs{display:flex;align-items:center;gap:10px;background:#fff;color:var(--navy);border-radius:999px;padding:0 18px;margin-top:24px;max-width:560px;box-shadow:0 8px 0 var(--deep)}
+.fqs input{flex:1;border:0;outline:0;background:transparent;font:inherit;font-size:16px;min-height:54px;color:var(--navy)}
+.fqs:focus-within{outline:3px solid var(--yellow);outline-offset:2px}
+.fqc{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.fqc button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:500}
+.fqc button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.fql{display:grid;gap:30px;max-width:900px}
+.fqg h2{font-size:22px;margin-bottom:12px;color:var(--blue)}
+.fqi{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:10px;overflow:hidden}
+.fqi summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;font-size:17px;min-height:44px}
+.fqi summary::-webkit-details-marker{display:none}
+.fqi summary i{font-style:normal;flex:none;width:32px;height:32px;border-radius:50%;background:var(--chip);color:var(--blue);display:grid;place-items:center;font-size:20px;transition:transform .2s}
+.fqi[open] summary i{transform:rotate(45deg);background:var(--orange);color:#fff}
+.fqi[open]{border-color:var(--blue)}
+.fqi>div{padding:0 22px 20px;color:var(--mute);font-size:16px;line-height:1.7}.fqi>div b{color:var(--ink);font-weight:600}
+.fqn{color:var(--mute);font-size:16px}
+@media(max-width:760px){.fqh .fqw{grid-template-columns:1fr}.fqh .art{display:none}}
+
+/* Careers · focal: role switch (wipe + media dissolve + route lights) */
+::selection{background:var(--yellow);color:var(--navy)}
+.crh{background:var(--blue);color:#fff;padding:clamp(28px,4vw,56px) max(5vw,16px) clamp(40px,5vw,72px);overflow:hidden}
+.crtg{display:inline-flex;background:rgba(4,63,173,.55);border-radius:999px;padding:5px;gap:4px;margin-bottom:clamp(24px,3vw,40px);max-width:100%;flex-wrap:wrap}
+.crtg button{border:0;background:transparent;color:#fff;font-weight:600;font-size:14px;min-height:44px;padding:8px 18px;border-radius:999px;transition:background .2s,color .2s}
+.crtg button[aria-selected=true]{background:#fff;color:var(--blue)}
+.crsw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,4vw,64px);align-items:center}
+.crtx h1{font-size:clamp(34px,4.6vw,60px);line-height:1.06;display:grid;gap:6px}
+.crpre{font-size:clamp(18px,1.9vw,24px);font-weight:500;opacity:.9;line-height:1.3}
+.crrole{display:block;color:var(--yellow);min-height:2.15em;overflow:hidden}
+.crrole span{display:inline-block;animation:wipe .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes wipe{from{clip-path:inset(0 0 100% 0);transform:translateY(40%);filter:blur(6px)}to{clip-path:inset(0 0 0 0);transform:none;filter:none}}
+.crd{font-size:18px;opacity:.94;max-width:46ch;margin:14px 0 22px;min-height:3.1em}
+.crlist{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:24px;border-top:1px solid rgba(255,255,255,.25);padding-top:16px}
+.crlist button{background:none;border:0;color:rgba(255,255,255,.78);font-weight:600;font-size:15px;min-height:44px;padding:0;text-decoration:underline;text-decoration-color:transparent;text-underline-offset:8px;text-decoration-thickness:3px;transition:color .2s,text-decoration-color .2s}
+.crlist button:hover{color:#fff}.crlist button[aria-selected=true]{color:#fff;text-decoration-color:var(--orange)}
+.crlv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.crlv li{position:relative;padding:14px 14px 12px;font-size:13.5px;line-height:1.35;color:#E2ECFF;background:rgba(4,63,173,.5);border-radius:14px;overflow:hidden;animation:lvin .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*180ms + 150ms)}
+.crlv li::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--yellow);transform-origin:left;animation:fill .5s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*180ms + 150ms)}
+[dir=rtl] .crlv li::before{transform-origin:right}
+.crlv li:nth-child(2)::before{background:var(--sky)}.crlv li:nth-child(3)::before{background:var(--orange)}
+.crlv span{display:block;font-size:13px;font-weight:600;color:#fff;opacity:.8}.crlv b{display:block;color:#fff;font-weight:600;margin:2px 0}
+@keyframes lvin{from{opacity:.25}to{opacity:1}}@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.crpause{margin-top:14px;background:none;border:0;color:rgba(255,255,255,.8);font-size:13px;text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0}
+.crstage{position:relative;display:grid;min-height:clamp(300px,34vw,470px);align-items:center;justify-items:center}
+.crm{grid-area:1/1;display:grid;gap:12px;justify-items:center;text-decoration:none;color:#fff;width:100%;animation:min .55s cubic-bezier(.16,1,.3,1) both}
+.crm.out{animation:mout .4s ease-in both}
+@keyframes min{from{opacity:0;transform:scale(.96);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}@keyframes mout{to{opacity:0;transform:scale(1.02);filter:blur(6px)}}
+.crmf{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;background:#0B1022;box-shadow:0 24px 50px -14px rgba(0,0,0,.45),0 6px 14px rgba(0,0,0,.18);transform:rotate(-1deg)}
+.crm.web .crmf{background:#fff;padding-top:24px}.crm .dots{top:8px}
+.crmf img,.crmf video{display:block;width:100%;height:auto}
+.crm.film .crmf{aspect-ratio:16/9}.crm.film video,.crm.film img{height:100%;object-fit:cover}
+.crm.tall .crmf{width:auto;height:clamp(300px,34vw,470px);aspect-ratio:9/16;border-radius:26px;border:6px solid #0B1022;transform:rotate(1.5deg)}
+.crm.tall video{height:100%;object-fit:cover}
+.crmc{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;background:rgba(4,63,173,.6);border-radius:999px;padding:6px 14px}
+.crm:hover .crmc{background:var(--orange)}
+@media(max-width:600px){.crtg{display:grid;width:100%;border-radius:22px}.crtg button{border-radius:18px}}
+@media(max-width:860px){.crsw{display:flex;flex-direction:column;align-items:stretch;gap:18px}.crtx{display:contents}.crtx h1{order:1}.crd{order:2;margin:0;min-height:0}.crstage{order:3;min-height:0}.crlist{order:4;margin:0}.crlv{order:5}.crpause{order:6;margin:0;justify-self:start}.crm.tall .crmf{height:min(420px,70vw)}.crlv{grid-template-columns:1fr}}
+/* scroll-pinned hero: one scroll step per role */
+.crh{padding:0;height:calc(100svh + (var(--n) - 1) * 75svh);overflow:visible;position:relative}
+.crpin{position:sticky;top:var(--hh,68px);height:calc(100svh - var(--hh,68px));display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3vw,40px) max(5vw,16px);overflow:hidden}
+.crpin>.wrap{width:100%}
+.crdots{align-items:center}
+.crdots [aria-selected=true] i::after,.crh:not(.auto) .crdots [aria-selected=true] i::after{animation:none}
+.crdots i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;transform:scaleX(var(--p,0))}
+[dir=rtl] .crdots i::after{transform-origin:right}
+.crcount{direction:ltr;unicode-bidi:isolate;margin-inline-start:10px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);font-variant-numeric:tabular-nums}
+.crhint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:rgba(255,255,255,.85);transition:opacity .3s;white-space:nowrap}
+.crhint svg{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(4px)}}
+.crh.moved .crhint{opacity:0}
+@media(max-width:860px){.crpin{justify-content:flex-start;padding-top:16px}.crm .crmf{max-height:34svh}.crm.web .crmf{width:auto;max-width:100%}.crm.web .crmf img{max-height:calc(34svh - 24px);width:auto;max-width:100%}.crm.film .crmf{width:min(100%,calc(34svh*16/9))}.crm.tall .crmf{height:34svh}.crtx h1{font-size:clamp(28px,8vw,40px)}.crpre{font-size:16px}.crd{font-size:15.5px}.crtg{margin-bottom:14px}.crtg button{min-height:38px;font-size:13px;padding:6px 12px}.crdots{margin-top:10px}.crhint{bottom:10px}}
+@media(prefers-reduced-motion:reduce){.crhint svg{animation:none}}
+.crdots{display:flex;gap:8px;margin-top:clamp(22px,3vw,36px)}
+.crdots button{border:0;background:none;padding:19px 0;min-width:44px;min-height:44px;cursor:pointer}
+.crdots i{display:block;height:5px;width:34px;border-radius:5px;background:rgba(255,255,255,.35);position:relative;overflow:hidden;transition:width .4s cubic-bezier(.16,1,.3,1)}
+.crdots [aria-selected=true] i{width:64px;background:rgba(255,255,255,.35)}
+.crdots [aria-selected=true] i::after{content:"";position:absolute;inset:0;background:var(--yellow);transform-origin:left;animation:fill 6.5s linear both}
+[dir=rtl] .crdots [aria-selected=true] i::after{transform-origin:right}
+.crh:not(.auto) .crdots [aria-selected=true] i::after{animation:none}
+.crjobs .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(28px,5vw,72px);align-items:start}
+.crjh{position:sticky;top:96px}.crjh h2,.crfields h2,.crfree h2,.crafter h2{font-size:clamp(30px,4vw,46px);line-height:1.08;margin-bottom:12px}
+.crjh p,.crfields>.wrap>p,.frl,.crafter>.wrap>p{color:var(--mute);font-size:17px;max-width:48ch}
+.jl{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.jl li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;column-gap:18px;row-gap:4px;align-items:center;padding:20px 12px;border-bottom:1px solid var(--line);border-radius:4px;transition:background .25s}
+.jl img{grid-row:span 2;width:48px;height:48px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.jl h3{font-size:clamp(19px,2vw,23px);font-weight:600}.jl p{grid-column:2;color:var(--mute);font-size:15.5px;line-height:1.5;max-width:60ch}
+.jlv{grid-row:1;grid-column:3;font-size:12.5px;font-weight:600;color:var(--blue);background:var(--chip);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.jl li:hover{background:var(--alt)}.jl li:hover img{transform:scale(1.1) rotate(-4deg)}
+@media(max-width:860px){.crjobs .wrap{grid-template-columns:1fr}.crjh{position:static}}
+@media(max-width:520px){.jl li{grid-template-columns:44px minmax(0,1fr)}.jl img{width:40px;height:40px}.jlv{grid-column:2;grid-row:auto;justify-self:start;margin-top:4px}}
+.crfields{background:var(--blue);color:#fff;padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.crfields>.wrap>p{color:#E2ECFF}
+.fw{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px);border-top:2px solid rgba(255,255,255,.9)}
+.fw li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:center;padding:22px 6px;border-bottom:1px solid rgba(255,255,255,.28);transition:background .25s,padding .3s cubic-bezier(.16,1,.3,1)}
+.fw img{grid-row:span 2;width:52px;height:52px;background:#fff;border-radius:16px;padding:9px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.fw b{font-size:clamp(20px,2.2vw,27px);font-weight:600;line-height:1.2}
+.fw small{font-size:14px;font-weight:600;color:var(--yellow);margin-top:4px}
+.fw li:hover,.fw li:focus-visible{background:rgba(4,63,173,.45);padding-inline-start:16px}.fw li:hover img{transform:rotate(-6deg) scale(1.06)}
+.fw li:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+@media(max-width:760px){.fw{grid-template-columns:1fr}}
+.frx{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.5fr);gap:clamp(28px,5vw,72px);align-items:start}
+.frx .fxl{position:sticky;top:96px}
+.fxn{margin-top:22px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:color-mix(in oklab,var(--yellow) 22%,var(--bg));border:1px solid color-mix(in oklab,var(--yellow) 60%,var(--line));border-radius:18px;padding:16px 18px;color:var(--ink)}
+.fxn svg{color:#B88600}.fxn b{display:block;font-size:16px;margin-bottom:4px}.fxn p{font-size:14.5px;line-height:1.55;color:var(--ink);opacity:.85;margin:0 0 6px}
+.prof{background:var(--card);border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.35),0 8px 20px -12px rgba(0,0,0,.18)}
+.prh{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding:22px 24px;background:var(--navy);color:#fff;position:relative}
+:root[data-theme=dark] .prh{background:#22336A}
+.prh .av{width:64px;height:64px;border-radius:50%;background:#fff;padding:6px;position:relative}
+.prh .av img{width:100%;height:100%}
+.prh .av::after{content:"";position:absolute;bottom:2px;inset-inline-end:2px;width:14px;height:14px;border-radius:50%;background:#28C840;border:3px solid var(--navy)}
+.prh b{display:block;font-size:19px}.prh span{display:block;font-size:14px;color:#C9D6EA}
+.prst{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.prst i{font-style:normal;font-size:12.5px;font-weight:600;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 10px;color:#fff}
+.prst i:first-child{background:var(--yellow);color:var(--navy)}
+.prt{display:flex;justify-content:space-between;align-items:baseline;padding:16px 24px 6px;font-weight:600}.prt small{color:var(--mute);font-weight:500;font-size:13px}
+.gigs{list-style:none;margin:0;padding:6px 12px 14px}
+.gig>a,.gig>div{display:grid;grid-template-columns:132px minmax(0,1fr) auto;gap:16px;align-items:center;padding:12px;border-radius:18px;color:inherit;text-decoration:none;transition:background .2s}
+.gig+.gig{border-top:1px solid var(--line)}
+.gth{width:132px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--chip);display:grid;place-items:center}
+.gth img{width:100%;height:100%;object-fit:cover;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+.gth.ic img{width:46%;height:46%;object-fit:contain}
+.gig h3{font-size:16.5px;font-weight:600;line-height:1.3;margin-bottom:6px}
+.gmeta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:var(--mute)}.gmeta b{color:var(--blue);font-weight:600}
+.gview{font-size:13px;font-weight:600;color:var(--blue);display:inline-flex;align-items:center;gap:4px;white-space:nowrap;opacity:0;transform:translateX(-4px);transition:opacity .2s,transform .2s}
+.gig a:hover{background:var(--alt)}.gig a:hover .gth img{transform:scale(1.06)}.gig a:hover .gview,.gig a:focus-visible .gview{opacity:1;transform:none}
+@media(hover:none){.gview{opacity:1;transform:none}}
+@media(max-width:860px){.frx{grid-template-columns:1fr}.frx .fxl{position:static}}
+@media(max-width:520px){.gig>a,.gig>div{grid-template-columns:96px minmax(0,1fr)}.gth{width:96px}.gview{display:none}.prh{padding:18px}.prt{padding:14px 18px 4px}}
+
+.fr2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.gl{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 28px;counter-reset:g}
+.gl li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-top:1px solid var(--line);font-size:17px;font-weight:500;line-height:1.4}
+.gl span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;margin-top:-3px}
+.crfree .crage{position:sticky;top:96px}
+@media(max-width:860px){.fr2{grid-template-columns:1fr}.gl{grid-template-columns:1fr}.crfree .crage{position:static}}
+.crafter{background:var(--alt);padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px);margin:36px 0 26px;position:relative}
+.pth{padding-top:26px;border-top:6px solid var(--blue);position:relative}
+.pth:nth-child(2){border-color:var(--sky)}.pth:nth-child(3){border-color:var(--orange)}
+.pth::before{content:"";position:absolute;top:-13px;inset-inline-start:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid currentColor;color:var(--blue)}
+.pth:nth-child(2)::before{color:var(--sky)}.pth:nth-child(3)::before{color:var(--orange)}
+.pth h3{font-size:clamp(21px,2.3vw,27px);margin-bottom:8px}.pth p{color:var(--mute);font-size:16px;line-height:1.55}
+.crafter .crnote{margin-bottom:22px}
+@media(max-width:760px){.paths{grid-template-columns:1fr;gap:32px}}
+
+.crmap h2,.crask h2,.crwall h2,.crend h2{font-size:clamp(28px,3.6vw,42px);margin-bottom:10px}
+.crsub{color:var(--mute);font-size:17px;max-width:60ch;margin-bottom:28px}
+.mwrap{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+.mmap{display:grid;gap:22px;padding:8px 0}
+.mline{display:grid;gap:8px}.mlab{font-size:13px;font-weight:600;color:var(--mute)}
+.mst{position:relative;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;align-items:center}
+.mst::before{content:"";position:absolute;left:4%;right:4%;top:50%;height:6px;margin-top:-3px;border-radius:6px;background:var(--line)}
+.l1 .mst::before{background:color-mix(in oklab,var(--blue) 30%,var(--line))}.l2 .mst::before{background:color-mix(in oklab,var(--sky) 30%,var(--line))}.l3 .mst::before{background:color-mix(in oklab,var(--orange) 30%,var(--line))}
+.stn{position:relative;justify-self:center;width:clamp(30px,4vw,44px);height:clamp(30px,4vw,44px);border-radius:50%;border:3px solid var(--line);background:var(--bg);color:var(--mute);font-weight:700;font-size:13px;display:grid;place-items:center;transition:background .3s,border-color .3s,color .3s,transform .3s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--d,0)*70ms)}
+.stn.on{color:#fff;transform:scale(1.12)}.l1 .stn.on{background:var(--blue);border-color:var(--blue)}.l2 .stn.on{background:var(--sky);border-color:var(--sky)}.l3 .stn.on{background:var(--orange);border-color:var(--orange)}
+.stn.on::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:ping 1.6s ease-out 1;animation-delay:calc(var(--d,0)*70ms + .2s)}
+.l1 .stn.on::after{color:var(--blue)}.l2 .stn.on::after{color:var(--sky)}.l3 .stn.on::after{color:var(--orange)}
+@keyframes ping{0%{opacity:.7;transform:scale(.8)}100%{opacity:0;transform:scale(1.5)}}
+.stn:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.mread{background:var(--navy);color:#fff;border-radius:22px;padding:22px;box-shadow:0 18px 40px -18px rgba(0,0,0,.35)}
+:root[data-theme=dark] .mread{background:#22336A}
+.mrt{display:block;font-size:20px;font-weight:600;color:var(--yellow);margin-bottom:12px}
+.mread ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.mread li{display:flex;gap:10px;font-size:14.5px;line-height:1.35;color:#E2ECFF}.mread li b{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:12.5px;color:#fff}
+@media(max-width:860px){.mwrap{grid-template-columns:1fr}}
+.crwall{background:var(--navy);color:#fff;padding:clamp(48px,6vw,88px) 0;overflow:hidden}
+:root[data-theme=dark] .crwall{background:#0A1230}
+.crwall .wrap{padding:0 max(5vw,16px);margin-bottom:28px}.crwall p{opacity:.85;font-size:17px}
+.wrow{overflow:hidden;padding:10px 0;transform:rotate(-2deg);margin:0 -2vw}
+.wtrack{display:flex;gap:18px;width:max-content;animation:mq 60s linear infinite;animation-play-state:paused}
+.wrow[data-dir="-1"] .wtrack{animation-direction:reverse;animation-duration:70s}
+.wrow.run .wtrack{animation-play-state:running}.wrow:hover .wtrack{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+[dir=rtl] .wtrack{animation-name:mqr}@keyframes mqr{to{transform:translateX(50%)}}
+.wt{position:relative;flex:none;height:220px;border-radius:16px;overflow:hidden;background:#0B1022;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.wt img,.wt video{height:100%;width:auto;display:block}.wt.film{aspect-ratio:16/9}.wt.film video,.wt.film img{width:100%;object-fit:cover}.wt.tall{aspect-ratio:9/16}.wt.tall video{width:100%;object-fit:cover}
+.wt.web{background:#fff}
+.wt span{position:absolute;left:10px;right:10px;bottom:10px;font-size:12.5px;font-weight:600;color:#fff;background:rgba(11,16,34,.78);border-radius:10px;padding:6px 10px;opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.wt:hover span,.wt:focus-visible span{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.wrow{transform:none}.wtrack{animation:none}.wrow{overflow-x:auto}}
+.aw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;margin-top:22px;align-items:start}
+.alist{display:grid;gap:8px}
+.alist button{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;color:var(--ink);display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:2px;align-items:center;min-height:44px;transition:border-color .2s,background .2s}
+.alist img{grid-row:span 2;width:44px;height:44px;padding:7px;border-radius:12px;background:var(--alt);transition:transform .25s cubic-bezier(.16,1,.3,1),background .2s}
+.alist button[aria-selected=true] img{background:#fff;transform:scale(1.06)}
+.alist b{font-weight:600;font-size:15px}.alist span{color:var(--mute);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.alist button:hover{border-color:color-mix(in oklab,var(--blue) 40%,var(--line))}
+.alist button[aria-selected=true]{border-color:var(--blue);background:var(--chip)}
+.athread{background:var(--alt);border-radius:24px;padding:22px;display:grid;gap:12px;align-content:start;min-height:360px}
+.bub{max-width:85%;padding:12px 16px;border-radius:20px;font-size:16px;line-height:1.5;animation:bin .35s cubic-bezier(.16,1,.3,1) both}
+.bub small{display:block;font-size:13px;font-weight:600;opacity:.75;margin-bottom:2px}
+.bub.in{background:var(--card);border:1px solid var(--line);border-end-start-radius:6px;justify-self:start}
+.bub.outb{background:var(--blue);color:#fff;border-end-end-radius:6px;justify-self:end}
+.typing{justify-self:end;background:var(--blue);display:flex;gap:5px;padding:14px 16px}.typing i{width:7px;height:7px;border-radius:50%;background:#fff;animation:dot 1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,100%{opacity:.3}50%{opacity:1}}
+@keyframes bin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.deliv{justify-self:end;display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px;max-width:85%;animation:bin .35s .12s cubic-bezier(.16,1,.3,1) both}
+.deliv img{width:120px;height:72px;object-fit:cover;border-radius:10px;flex:none}.deliv span{display:block;font-size:13px;color:var(--mute)}.deliv b{font-size:14px;font-weight:600;line-height:1.3}
+@media(max-width:860px){.aw{grid-template-columns:1fr}.athread{min-height:300px}}
+.cre{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px;align-items:start}
+.cre p{font-size:16.5px;color:var(--mute);margin-bottom:10px;max-width:62ch}.cre p b{color:var(--ink);font-weight:600}.cre .btn{margin-top:10px}
+.crage{background:var(--navy);color:#fff;border-radius:22px;padding:24px;display:grid;gap:10px}.crage h3{color:var(--yellow);font-size:19px}.crage p{color:#E2ECFF;font-size:15px;line-height:1.6;margin:0}
+:root[data-theme=dark] .crage{background:#22336A}
+.crnote{font-size:14px!important}
+@media(max-width:860px){.cre{grid-template-columns:1fr}}
+
+
+.other{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+</style>
+
+<script>
+const ONLY="claude";
+{
+const T={
+en:{lang:"عربي",
+ h1a:"Build your own",h1b:"AI journey.",
+ 
+ 
+ 
+ 
+ stops:["Idea","AI builds","Launch"],
+ 
+ 
+ open:"Open course",
+ mlbl:"How every session works",mh:"Humans think. AI builds. Humans check.",
+ 
+ mn:{claude:[["Not vibe coding","students write the spec before Claude Code writes a line."]]},
+ 
+ 
+ bestfor:"Best for",
+ ch:"Ready to start building?",
+ home:"Home",cmeta:"Course",tools:"Industry-standard tools",toolsP:"The same tools working teams use, introduced step by step across the three levels.",
+ methH:"The method",concH:"Core concepts",skH:"Skills you'll build",tech:"Technical skills",soft:"Soft skills",
+ roadL:"The roadmap",roadH:"24 sessions · the complete journey",roadP:"Pick a level and follow its eight sessions in order, from the first brief to the finished project.",
+ level:"Level",sessions:"sessions",output:"Output",project:"Level project",live:"See it live",
+ capK:"Course deliverable",builtWith:"Built with"},
+ar:{lang:"English",
+ h1a:"ابنِ رحلتك في",h1b:"الذكاء الاصطناعي.",
+ 
+ 
+ 
+ 
+ stops:["الفكرة","الذكاء الاصطناعي يبني","الإطلاق"],
+ 
+ 
+ open:"افتح الكورس",
+ mlbl:"كيف تسير كل حصة",mh:"الإنسان يفكّر. الذكاء الاصطناعي يبني. الإنسان يراجع.",
+ 
+ mn:{claude:[["ليس برمجة عشوائية","الطالب يكتب المواصفات قبل أن يكتب Claude Code أي سطر."]]},
+ 
+ 
+ bestfor:"مناسب لـ",
+ ch:"مستعد تبدأ تبني؟",
+ home:"الرئيسية",cmeta:"كورس",tools:"أدوات يستخدمها المحترفون",toolsP:"نفس الأدوات التي تعمل بها الفرق الحقيقية، نقدّمها خطوة بخطوة عبر المستويات الثلاثة.",
+ methH:"المنهجية",concH:"المفاهيم الأساسية",skH:"المهارات التي ستكتسبها",tech:"مهارات تقنية",soft:"مهارات شخصية",
+ roadL:"خريطة الرحلة",roadH:"24 حصة · الرحلة الكاملة",roadP:"اختر مستوى وتابع حصصه الثماني بالترتيب، من أول متطلبات حتى المشروع المكتمل.",
+ level:"المستوى",sessions:"حصص",output:"المخرَج",project:"مشروع المستوى",live:"شاهده مباشرة",
+ capK:"المشروع النهائي للكورس",builtWith:"الأدوات المستخدمة"}
+};
+
+
+
+const C={
+claude:{hash:"product-engineering",ill:"assets/Design_Your_App_UI.svg",color:"#056FEC",
+ name:{en:"AI Product Engineering with Claude",ar:"هندسة المنتجات بالذكاء الاصطناعي مع Claude"},
+ tag:{en:"Build it · Claude + Claude Code",ar:"ابنِ المنتج · Claude + Claude Code"},
+ sub:{en:"Students direct AI like product engineers: they plan, build, test and ship, not just prompt.",ar:"يوجّه الطلاب الذكاء الاصطناعي مثل مهندسي المنتجات: يخططون ويبنون ويختبرون ويطلقون، لا يكتفون بكتابة الأوامر."},
+ intro:{en:"A three-level, project-based course. Students write requirements, user stories, a PRD and wireframes first, then direct Claude Code to build, and finally test, secure and deploy what it makes. Every level ends in a live, deployed product.",ar:"كورس قائم على المشاريع من ثلاثة مستويات. يكتب الطلاب المتطلبات وقصص المستخدم ووثيقة المنتج (PRD) والتصميمات المبدئية أولًا، ثم يوجّهون Claude Code للبناء، وأخيرًا يختبرون ما بُني ويؤمّنونه وينشرونه. كل مستوى ينتهي بمنتج حقيقي منشور على الإنترنت."},
+ stats:{en:["24 sessions","3 levels of 8","Claude + Claude Code","A live product every level"],ar:["24 حصة","3 مستويات × 8 حصص","Claude + Claude Code","منتج منشور في كل مستوى"]},
+ meth:{en:["Plan & design","AI-led build with Claude Code","Validate"],ar:["التخطيط والتصميم","البناء بقيادة Claude Code","المراجعة والتحقق"]},
+ tool:{name:"Claude + Claude Code",logos:[["claude","Claude"],["claudecode","Claude Code"],["figma","Figma"]],
+  d:{en:"Anthropic's AI model and its agentic coding tool, which plans, writes and tests code from the student's own spec.",ar:"نموذج الذكاء الاصطناعي من Anthropic وأداة البرمجة الذكية الخاصة به، التي تخطط وتكتب وتختبر الكود بناءً على مواصفات الطالب."},
+  b:{en:["Turn a PRD and wireframes into a working product","Connect Figma, Supabase and GitHub through MCP","Create custom Skills and subagents for real workflows"],ar:["تحويل وثيقة المنتج والتصميمات إلى منتج يعمل","ربط Figma وSupabase وGitHub عبر MCP","بناء Skills ووكلاء فرعيين لسير عمل حقيقي"]},
+  bf:{en:"Builders and future founders",ar:"البنّائين ومؤسسي المستقبل"}},
+ tools:[["claude", "Claude", {"en": "Ideas, PRDs and planning", "ar": "الأفكار ووثائق المنتج والتخطيط"}], ["claudecode", "Claude Code", {"en": "Agentic building and testing", "ar": "البناء والاختبار الذكي"}], ["figma", "Figma + MCP", {"en": "Screens and design handoff", "ar": "الشاشات وتسليم التصميم"}], ["github", "GitHub", {"en": "Version control and CI/CD", "ar": "إدارة النسخ وCI/CD"}], ["supabase", "Supabase", {"en": "Database, auth and security", "ar": "قاعدة البيانات والمصادقة والأمان"}], ["vercel", "Vercel", {"en": "Live deployment", "ar": "النشر المباشر"}]],
+ concepts:[[{en:"Product thinking",ar:"التفكير كصانع منتج"},{en:"Briefs, personas, user stories, MVP scope and the PRD",ar:"تحليل المتطلبات والشخصيات وقصص المستخدم ونطاق المنتج الأولي ووثيقة المنتج"}],[{en:"System design",ar:"تصميم الأنظمة"},{en:"Client-server architecture, databases, ERDs and APIs",ar:"معمارية العميل والخادم وقواعد البيانات ومخططات العلاقات والـAPI"}],[{en:"Agentic engineering",ar:"الهندسة بالوكلاء الأذكياء"},{en:"Plan Mode, CLAUDE.md, Skills, subagents and MCP",ar:"وضع التخطيط وCLAUDE.md وSkills والوكلاء الفرعيون وMCP"}],[{en:"Security & quality",ar:"الأمان والجودة"},{en:"Auth, RLS, secrets, testing and deployment",ar:"المصادقة وأمان الصفوف وحماية المفاتيح والاختبار والنشر"}]],
+ skills:{tech:{en:["Writing PRDs and user stories","UI/UX design and handoff","Directing Claude Code","Databases and SQL with Supabase","APIs, auth and integrations","Testing, security and deployment"],ar:["كتابة وثائق المنتج وقصص المستخدم","تصميم الواجهات وتسليمها","توجيه Claude Code","قواعد البيانات وSQL مع Supabase","الـAPI والمصادقة والتكامل","الاختبار والأمان والنشر"]},
+  soft:{en:["Product judgment","Client communication","Breaking big problems down","Critical review of AI output","Clear documentation","Demoing to a jury"],ar:["حسّ المنتج واتخاذ القرار","التواصل مع العميل","تقسيم المشكلات الكبيرة","المراجعة النقدية لمخرجات الذكاء الاصطناعي","التوثيق الواضح","العرض أمام لجنة تحكيم"]}},
+ levels:[
+  {t:{en:"AI Product Development Fundamentals",ar:"أساسيات تطوير المنتجات بالذكاء الاصطناعي"},r:{en:"Freelancer · the client agency handoff",ar:"مستقل · تسليم مشروع لعميل"},
+   p:{h:{en:"Three products, three portfolio pieces",ar:"ثلاثة منتجات، ثلاث قطع في معرض الأعمال"},d:{en:"Students build to a client's PRD and design. Each project is harder than the last and ends as a published product.",ar:"يبني الطلاب وفق وثيقة وتصميم من العميل. كل مشروع أصعب من سابقه وينتهي بمنتج منشور."},
+    items:[[{en:"Pharaoh's Hall · S1–3",ar:"قاعة الفرعون · ح1–3"},{en:"A multi-page museum website, from brief to first release",ar:"موقع متحف متعدد الصفحات، من المتطلبات حتى أول إصدار"}],[{en:"TechFest 2027 · S4–5",ar:"TechFest 2027 · ح4–5"},{en:"An event app with registration, business rules and a Supabase database",ar:"تطبيق فعاليات بالتسجيل وقواعد العمل وقاعدة بيانات Supabase"}],[{en:"ShopEase V1 · S6–8",ar:"ShopEase V1 · ح6–8"},{en:"An e-commerce site: debugged, tested, secured and handed off",ar:"متجر إلكتروني: تتبع الأخطاء والاختبار والتأمين ثم التسليم"}]]},
+   s:[[{"en": "Meet Claude & Plan the Product", "ar": "تعرّف على Claude وخطّط للمنتج"},{en:"Analyse a client brief, define personas and user stories, and draft the PRD with Claude.",ar:"تحليل متطلبات العميل وتحديد الشخصيات وقصص المستخدم وكتابة وثيقة المنتج مع Claude."},"Claude",{en:"Approved PRD for Pharaoh's Hall",ar:"وثيقة منتج معتمدة لقاعة الفرعون"},"Pharaoh's Hall"],
+    [{"en": "Design the Product: Claude Design & Figma", "ar": "صمّم المنتج: Claude Design وFigma"},{en:"Wireframe user journeys, prototype with Claude Design and refine in Figma through the Figma MCP.",ar:"رسم رحلات المستخدم وبناء نموذج أولي بـClaude Design وتحسينه في Figma عبر Figma MCP."},"Claude · Claude Design · Figma",null,"Pharaoh's Hall"],
+    [{"en": "Project Initiation with Claude Code", "ar": "بدء المشروع مع Claude Code"},{en:"Set up the project in Plan Mode: folders, dependencies, terminal basics, and Git commits and rollback.",ar:"تجهيز المشروع في وضع التخطيط: المجلدات والاعتماديات وأساسيات الطرفية وحفظ النسخ والتراجع بـGit."},"Claude Code · VS Code · GitHub",null,"Pharaoh's Hall"],
+    [{"en": "From Design to Functional Product", "ar": "من التصميم إلى منتج يعمل"},{en:"Break the design into tasks and build feature by feature with checkpoints.",ar:"تقسيم التصميم إلى مهام والبناء خاصية بخاصية مع نقاط مراجعة."},"Claude Code · VS Code · GitHub",{en:"Working event app: agenda, seat-limited registration and clash rules",ar:"تطبيق فعاليات يعمل: جدول وتسجيل بعدد مقاعد محدد وقواعد منع التعارض"},"TechFest 2027"],
+    [{"en": "Product Features, Logic & Databases", "ar": "خصائص المنتج والمنطق وقواعد البيانات"},{en:"Add application logic and JSON, then design tables and connect Supabase through its MCP.",ar:"إضافة منطق التطبيق وJSON، ثم تصميم الجداول وربط Supabase عبر MCP."},"Claude Code · Supabase MCP",{en:"TechFest connected to a Supabase database",ar:"تطبيق TechFest متصل بقاعدة بيانات Supabase"},"TechFest 2027"],
+    [{"en": "Debugging & Testing", "ar": "تتبع الأخطاء والاختبار"},{en:"Read errors, spot hallucinations, test with Claude Code and commit only verified fixes.",ar:"قراءة الأخطاء واكتشاف هلوسات الذكاء الاصطناعي والاختبار بـClaude Code وحفظ الإصلاحات المؤكدة فقط."},"Claude Code · Chrome DevTools",null,"ShopEase V1"],
+    [{"en": "Vibe Coding Risks, Data Protection & Quality Review", "ar": "مخاطر البرمجة العشوائية وحماية البيانات ومراجعة الجودة"},{en:"Find missing requirements and exposed secrets, protect sensitive data and run acceptance tests.",ar:"اكتشاف المتطلبات الناقصة والمفاتيح المكشوفة وحماية البيانات الحساسة وتشغيل اختبارات القبول."},"Claude Code · Supabase · Lighthouse",null,"ShopEase V1"],
+    [{"en": "Production, Launch & Client Handoff", "ar": "الإنتاج والإطلاق والتسليم للعميل"},{en:"Deploy to production, check accessibility and performance, document and present to the client.",ar:"النشر على بيئة الإنتاج وفحص سهولة الوصول والأداء والتوثيق والعرض على العميل."},"Lighthouse · GitHub Pages / Netlify",{en:"Live ShopEase V1 handed to the client",ar:"ShopEase V1 منشور ومُسلَّم للعميل"},"ShopEase V1"]]},
+  {t:{en:"AI Systems Development",ar:"تطوير الأنظمة بالذكاء الاصطناعي"},r:{en:"Under the hood of a giant",ar:"من داخل تطبيق عملاق"},
+   p:{items:[[{en:"CineSeat · S9–12",ar:"CineSeat · حصص 9–12"},{en:"A cinema seat-booking app",ar:"تطبيق حجز مقاعد سينما"}],[{en:"FoodDash · S13–16",ar:"FoodDash · حصص 13–16"},{en:"A Talabat-style delivery app",ar:"تطبيق توصيل على غرار طلبات"}]],h:{en:"FoodDash · a Talabat-style app",ar:"FoodDash · تطبيق على غرار طلبات"},d:{en:"A bilingual Cairo delivery app with live order tracking, customer, restaurant and admin roles, and AI “Mood to Meal” picks.",ar:"تطبيق توصيل ثنائي اللغة في القاهرة بتتبع مباشر للطلبات، وأدوار للعميل والمطعم والمسؤول، واقتراحات ذكية “من مزاجك لوجبتك”."},link:"https://fooddash-blond.vercel.app",media:[["assets/fooddash.webp",{en:"FoodDash · live walkthrough",ar:"FoodDash · جولة في التطبيق"},"web"]]},
+   s:[[{"en": "Under the Hood of Real Products", "ar": "من داخل المنتجات الحقيقية"},{en:"Analyse a real product: client-server architecture, system components, data flow and roles.",ar:"تحليل منتج حقيقي: معمارية العميل والخادم ومكوّنات النظام وتدفق البيانات والأدوار."},"Claude Code · diagrams.net",null,"CineSeat"],
+    [{"en": "Designing the System & Database", "ar": "تصميم النظام وقاعدة البيانات"},{en:"Compare SQL and NoSQL, model keys and relationships, and draw the ERD and UI flows.",ar:"المقارنة بين SQL وNoSQL وتصميم المفاتيح والعلاقات ورسم مخطط العلاقات ومسارات الواجهة."},"dbdiagram.io · Supabase MCP",null,"CineSeat"],
+    [{"en": "Database Implementation, Optimization & Data Management", "ar": "تنفيذ قاعدة البيانات وتحسينها وإدارة البيانات"},{en:"Write schemas and CRUD queries, add constraints and indexes, and fix common database problems.",ar:"كتابة المخططات واستعلامات CRUD وإضافة القيود والفهارس وحل مشكلات قواعد البيانات الشائعة."},"Claude Code · Supabase",null,"CineSeat"],
+    [{"en": "APIs, System Integration & the Gemini API", "ar": "الـAPI وتكامل الأنظمة وGemini API"},{en:"Master endpoints and HTTP, document APIs in Bruno, and integrate Gemini with server-side keys.",ar:"إتقان نقاط الاتصال وHTTP وتوثيق الـAPI في Bruno ودمج Gemini بمفاتيح محمية على الخادم."},"Bruno · Gemini API · DevTools",null,"CineSeat"],
+    [{"en": "Authentication, Authorization & User Management", "ar": "المصادقة والصلاحيات وإدارة المستخدمين"},{en:"Accounts, tokens and role-based access, RLS and “Continue with Google” sign-in with Supabase Auth.",ar:"الحسابات والرموز والصلاحيات حسب الدور وأمان الصفوف وتسجيل الدخول بحساب Google عبر Supabase Auth."},"Supabase Auth · Google Cloud",null,"FoodDash"],
+    [{"en": "Business Logic & Advanced AI Development", "ar": "منطق العمل والتطوير المتقدم بالذكاء الاصطناعي"},{en:"Rules, state and validation, plus CLAUDE.md, task management, Skills and MCP servers.",ar:"قواعد العمل والحالة والتحقق، إلى جانب CLAUDE.md وإدارة المهام وSkills وخوادم MCP."},"Claude Code · Skills · MCP",null,"FoodDash"],
+    [{"en": "Vibe Coding Security & System Validation", "ar": "أمان البرمجة بالذكاء الاصطناعي والتحقق من النظام"},{en:"Hunt broken access control, exposed keys, SQL injection and XSS, then run integration tests.",ar:"البحث عن ثغرات الصلاحيات والمفاتيح المكشوفة وحقن SQL وXSS، ثم تشغيل اختبارات التكامل."},"Claude Code · Bruno · DevTools",null,"FoodDash"],
+    [{"en": "Integrated Product Launch & Handoff", "ar": "إطلاق المنتج المتكامل وتسليمه"},{en:"End-to-end validation, CI/CD with GitHub Actions, deployment and a GitHub portfolio.",ar:"التحقق الشامل وCI/CD عبر GitHub Actions والنشر وبناء معرض أعمال على GitHub."},"GitHub Actions · Vercel / Netlify",{en:"FoodDash live and documented",ar:"FoodDash منشور وموثّق"},"FoodDash"]]},
+  {t:{en:"Advanced AI Product Engineering",ar:"هندسة المنتجات المتقدمة بالذكاء الاصطناعي"},r:{en:"Founder · the 0-to-1 product",ar:"مؤسس · منتج من الصفر"},
+   p:{h:{en:"Your own startup, from idea to live product",ar:"شركتك الناشئة، من الفكرة إلى منتج منشور"},d:{en:"Sample build: ShopEase V2, a full-stack store with an AI shopping assistant in English and Arabic. The level ends with an engineering jury.",ar:"نموذج: ShopEase V2، متجر متكامل بمساعد تسوق ذكي باللغتين العربية والإنجليزية. ينتهي المستوى بلجنة تحكيم هندسية."},link:"https://shopease-v2.pages.dev",media:[["assets/shopease.webp",{en:"ShopEase V2 · with the AI shopping assistant",ar:"ShopEase V2 · مع مساعد التسوق الذكي"},"web"]]},
+   s:[[{"en": "From Problem to Startup Product", "ar": "من المشكلة إلى منتج ناشئ"},{en:"Discover and validate a problem, define the value proposition, MVP, requirements and risks.",ar:"اكتشاف مشكلة والتحقق منها وتحديد القيمة المقدمة والمنتج الأولي والمتطلبات والمخاطر."},"Claude",null,"ShopEase V2"],
+    [{"en": "Architect & Design Before Building", "ar": "صمّم المعمارية قبل البناء"},{en:"Choose the stack, design modular architecture and API contracts, and design the UI in Google Stitch.",ar:"اختيار التقنيات وتصميم معمارية مرنة وعقود الـAPI وتصميم الواجهة في Google Stitch."},"Google Stitch · Figma MCP · Supabase",null,"ShopEase V2"],
+    [{"en": "Advanced Claude Code & Project Engineering", "ar": "Claude Code المتقدم وهندسة المشاريع"},{en:"Project memory with CLAUDE.md, context engineering, feature specs, Git branches and change approval.",ar:"ذاكرة المشروع بـCLAUDE.md وهندسة السياق ومواصفات الخصائص وفروع Git واعتماد التغييرات."},"Claude Code · GitHub Actions",null,"ShopEase V2"],
+    [{"en": "Custom Claude Skills & Agentic Workflows", "ar": "Claude Skills مخصصة وسير عمل بالوكلاء"},{en:"Build reusable Skills, delegate to subagents, and set human approvals and tool permissions.",ar:"بناء Skills قابلة لإعادة الاستخدام وتفويض الوكلاء الفرعيين وضبط الموافقات البشرية وصلاحيات الأدوات."},"Claude Skills · subagents",null,"ShopEase V2"],
+    [{"en": "MCP, APIs & Intelligent Integrations", "ar": "MCP والـAPI والتكاملات الذكية"},{en:"Connect external services through MCP and APIs with secure read/write permissions.",ar:"ربط الخدمات الخارجية عبر MCP والـAPI بصلاحيات قراءة وكتابة آمنة."},"MCP servers · Gemini API · Bruno",null,"ShopEase V2"],
+    [{"en": "Automation & Advanced Testing", "ar": "الأتمتة والاختبار المتقدم"},{en:"Webhooks and automations, plus unit, integration, end-to-end and regression tests.",ar:"الـWebhooks والأتمتة، إلى جانب اختبارات الوحدات والتكامل والاختبارات الشاملة واختبارات الانحدار."},"n8n · Playwright",null,"ShopEase V2"],
+    [{"en": "Vibe Coding Security & Production Readiness", "ar": "أمان البرمجة بالذكاء الاصطناعي والجاهزية للإنتاج"},{en:"Threat modelling and a security audit, RLS and secrets, performance and acceptance tests.",ar:"نمذجة التهديدات وتدقيق الأمان وأمان الصفوف والمفاتيح والأداء واختبارات القبول."},"Playwright · Lighthouse",null,"ShopEase V2"],
+    [{"en": "Production, Launch & Engineering Jury", "ar": "الإنتاج والإطلاق ولجنة التحكيم الهندسية"},{en:"Release management, deployment and monitoring, then defend architecture and security to a jury.",ar:"إدارة الإصدارات والنشر والمراقبة، ثم الدفاع عن المعمارية والأمان أمام لجنة التحكيم."},"GitHub Actions · Vercel / Netlify",{en:"Live startup product + jury Q&A",ar:"منتج ناشئ منشور + أسئلة لجنة التحكيم"},"ShopEase V2"]]}
+ ],
+ cap:{h:{en:"The Founder's 0-to-1 Product",ar:"منتج المؤسس من الصفر"},d:{en:"Students finish with their own startup product: researched, designed, built with Claude Code, security-audited, deployed, and defended in front of an engineering jury. Together with the earlier builds, that's six live products in one portfolio.",ar:"ينهي الطلاب الكورس بمنتج شركتهم الناشئة: بحث وتصميم وبناء بـClaude Code وتدقيق أمني ونشر، ثم الدفاع عنه أمام لجنة تحكيم هندسية. ومع مشاريع المستويات السابقة، يصبح لديهم ستة منتجات منشورة في معرض أعمال واحد."},w:["Claude Code","Claude Skills","Supabase","GitHub Actions","Vercel"]}
+}
+};
+
+const PN={claude:{"Pharaoh's Hall":"قاعة الفرعون"}}[ONLY];
+const LG={"claude": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4.709 15.955l4.72-2.647.08-.23-.08-.128H9.2l-.79-.048-2.698-.073-2.339-.097-2.266-.122-.571-.121L0 11.784l.055-.352.48-.321.686.06 1.52.103 2.278.158 1.652.097 2.449.255h.389l.055-.157-.134-.098-.103-.097-2.358-1.596-2.552-1.688-1.336-.972-.724-.491-.364-.462-.158-1.008.656-.722.881.06.225.061.893.686 1.908 1.476 2.491 1.833.365.304.145-.103.019-.073-.164-.274-1.355-2.446-1.446-2.49-.644-1.032-.17-.619a2.97 2.97 0 01-.104-.729L6.283.134 6.696 0l.996.134.42.364.62 1.414 1.002 2.229 1.555 3.03.456.898.243.832.091.255h.158V9.01l.128-1.706.237-2.095.23-2.695.08-.76.376-.91.747-.492.584.28.48.685-.067.444-.286 1.851-.559 2.903-.364 1.942h.212l.243-.242.985-1.306 1.652-2.064.73-.82.85-.904.547-.431h1.033l.76 1.129-.34 1.166-1.064 1.347-.881 1.142-1.264 1.7-.79 1.36.073.11.188-.02 2.856-.606 1.543-.28 1.841-.315.833.388.091.395-.328.807-1.969.486-2.309.462-3.439.813-.042.03.049.061 1.549.146.662.036h1.622l3.02.225.79.522.474.638-.079.485-1.215.62-1.64-.389-3.829-.91-1.312-.329h-.182v.11l1.093 1.068 2.006 1.81 2.509 2.33.127.578-.322.455-.34-.049-2.205-1.657-.851-.747-1.926-1.62h-.128v.17l.444.649 2.345 3.521.122 1.08-.17.353-.608.213-.668-.122-1.374-1.925-1.415-2.167-1.143-1.943-.14.08-.674 7.254-.316.37-.729.28-.607-.461-.322-.747.322-1.476.389-1.924.315-1.53.286-1.9.17-.632-.012-.042-.14.018-1.434 1.967-2.18 2.945-1.726 1.845-.414.164-.717-.37.067-.662.401-.589 2.388-3.036 1.44-1.882.93-1.086-.006-.158h-.055L4.132 18.56l-1.13.146-.487-.456.061-.746.231-.243 1.908-1.312-.006.006z\" fill=\"#D97757\" fill-rule=\"nonzero\"></path></svg>", "claudecode": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path clip-rule=\"evenodd\" d=\"M20.998 10.949H24v3.102h-3v3.028h-1.487V20H18v-2.921h-1.487V20H15v-2.921H9V20H7.488v-2.921H6V20H4.487v-2.921H3V14.05H0V10.95h3V5h17.998v5.949zM6 10.949h1.488V8.102H6v2.847zm10.51 0H18V8.102h-1.49v2.847z\" fill=\"#D97757\" fill-rule=\"evenodd\"></path></svg>", "figma": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M4 20a4 4 0 014-4h4v4a4 4 0 01-8 0z\" fill=\"#24CB71\"></path><path d=\"M12 0v8h4a4 4 0 000-8h-4z\" fill=\"#FF7237\"></path><path d=\"M15.967 16a4 4 0 100-8 4 4 0 000 8z\" fill=\"#00B6FF\"></path><path d=\"M4 4a4 4 0 004 4h4V0H8a4 4 0 00-4 4z\" fill=\"#FF3737\"></path><path d=\"M4 12a4 4 0 004 4h4V8H8a4 4 0 00-4 4z\" fill=\"#874FFF\"></path></svg>", "google": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M23 12.245c0-.905-.075-1.565-.236-2.25h-10.54v4.083h6.186c-.124 1.014-.797 2.542-2.294 3.569l-.021.136 3.332 2.53.23.022C21.779 18.417 23 15.593 23 12.245z\" fill=\"#4285F4\"></path><path d=\"M12.225 23c3.03 0 5.574-.978 7.433-2.665l-3.542-2.688c-.948.648-2.22 1.1-3.891 1.1a6.745 6.745 0 01-6.386-4.572l-.132.011-3.465 2.628-.045.124C4.043 20.531 7.835 23 12.225 23z\" fill=\"#34A853\"></path><path d=\"M5.84 14.175A6.65 6.65 0 015.463 12c0-.758.138-1.491.361-2.175l-.006-.147-3.508-2.67-.115.054A10.831 10.831 0 001 12c0 1.772.436 3.447 1.197 4.938l3.642-2.763z\" fill=\"#FBBC05\"></path><path d=\"M12.225 5.253c2.108 0 3.529.892 4.34 1.638l3.167-3.031C17.787 2.088 15.255 1 12.225 1 7.834 1 4.043 3.469 2.197 7.062l3.63 2.763a6.77 6.77 0 016.398-4.572z\" fill=\"#EB4335\"></path></svg>", "elevenlabs": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M5 0h5v24H5V0zM14 0h5v24h-5V0z\"></path></svg>", "github": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 0c6.63 0 12 5.276 12 11.79-.001 5.067-3.29 9.567-8.175 11.187-.6.118-.825-.25-.825-.56 0-.398.015-1.665.015-3.242 0-1.105-.375-1.813-.81-2.181 2.67-.295 5.475-1.297 5.475-5.822 0-1.297-.465-2.344-1.23-3.169.12-.295.54-1.503-.12-3.125 0 0-1.005-.324-3.3 1.209a11.32 11.32 0 00-3-.398c-1.02 0-2.04.133-3 .398-2.295-1.518-3.3-1.209-3.3-1.209-.66 1.622-.24 2.83-.12 3.125-.765.825-1.23 1.887-1.23 3.169 0 4.51 2.79 5.527 5.46 5.822-.345.294-.66.81-.765 1.577-.69.31-2.415.81-3.495-.973-.225-.354-.9-1.223-1.845-1.209-1.005.015-.405.56.015.781.51.28 1.095 1.327 1.23 1.666.24.663 1.02 1.93 4.035 1.385 0 .988.015 1.916.015 2.196 0 .31-.225.664-.825.56C3.303 21.374-.003 16.867 0 11.791 0 5.276 5.37 0 12 0z\"></path></svg>", "vercel": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M12 0l12 20.785H0L12 0z\"></path></svg>", "openai": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M9.205 8.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357 1.356-.523 2.117-.523 2.854 0 4.662 2.212 4.662 4.566 0 .167 0 .357-.024.547l-4.71-2.759a.797.797 0 00-.856 0l-5.97 3.473zm10.609 8.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473 1.95-1.118a.433.433 0 01.476 0l4.543 2.617c1.309.76 2.189 2.378 2.189 3.948 0 1.808-1.07 3.473-2.76 4.163zM7.802 12.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545 1.95-4.472 4.591-4.472 1 0 1.927.333 2.712.928L8.23 5.067c-.285.166-.428.404-.428.737v6.898zM12 15.128l-2.795-1.57v-3.33L12 8.658l2.795 1.57v3.33L12 15.128zm1.796 7.23c-1 0-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974 1.142c.167.095.238.238.238.428v5.233c0 2.545-1.974 4.472-4.614 4.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482 4.482 0 014.21 6.327v5.423c0 .333.143.571.428.738l5.947 3.449-1.95 1.118a.432.432 0 01-.476 0zm-.262 3.9c-2.688 0-4.662-2.021-4.662-4.519 0-.19.024-.38.047-.57l4.686 2.71c.286.167.571.167.856 0l5.97-3.448v2.26c0 .19-.07.333-.237.428l-4.543 2.616c-.619.357-1.356.523-2.117.523zm5.899 2.83a5.947 5.947 0 005.827-4.756C22.287 18.339 24 15.84 24 13.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498 0-3.401-2.759-5.947-5.946-5.947-.642 0-1.26.095-1.88.31A5.962 5.962 0 0010.205 0a5.947 5.947 0 00-5.827 4.757C1.713 5.447 0 7.945 0 10.49c0 1.666.713 3.283 1.998 4.448-.119.5-.19 1-.19 1.499 0 3.401 2.759 5.946 5.946 5.946.642 0 1.26-.095 1.88-.309a5.96 5.96 0 004.162 1.713z\"></path></svg>", "capcut": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M24.189 6.442V2.671l-4.535 2.383V4.91c.002-1.505-1.078-2.411-2.638-2.411H2.64C.993 2.5 0 3.407 0 4.91V8.72L6.354 12 0 15.316v3.8C0 20.595 1 21.5 2.64 21.5h14.373c1.56 0 2.639-.907 2.639-2.382v-.197l4.536 2.409v-3.828L13.64 12 24.19 6.443zM9.982 13.873l7.797 4.083H2.157l7.825-4.083zm7.741-7.828l-7.742 4.057-7.825-4.057h15.567z\"></path></svg>", "manus": "<svg aria-hidden=\"true\" fill=\"currentColor\" fill-rule=\"evenodd\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path d=\"M8.047 1.163A.936.936 0 119.863.709c.063.256.132.508.2.76l.005.016c.158.58.315 1.16.416 1.771a.936.936 0 11-1.847.305c-.085-.517-.203-.949-.346-1.473v-.002c-.075-.274-.157-.573-.244-.923zM3.67 2.753a.936.936 0 00.428 1.252c.667.327 1.245.65 1.818 1.295a.936.936 0 001.4-1.242C6.5 3.138 5.66 2.687 4.922 2.325a.936.936 0 00-1.252.428z\"></path><path clip-rule=\"evenodd\" d=\"M15.672 21.284c-.17-.036-.356-.075-.546-.117-.7-.152-1.65-.365-2.097-.513l-.033-.011-.032-.012c-.198-.074-.534-.156-1.09-.283l-.103-.023c-.48-.11-1.07-.244-1.63-.413-.578-.176-1.294-.437-1.903-.862-.638-.446-1.364-1.232-1.404-2.412a5.024 5.024 0 01.009-.51 2.716 2.716 0 01-.65-1.24 2.632 2.632 0 01.03-1.275c.083-.317.21-.594.316-.8.036-.07.073-.14.11-.206-.35-.111-.747-.248-1.133-.412-.503-.215-1.218-.57-1.752-1.141a2.798 2.798 0 01-.71-1.327 2.55 2.55 0 01.226-1.68c.604-1.208 1.757-1.635 2.782-1.672.926-.033 1.912.226 2.795.536.804.282 1.955.807 2.933 1.264.322-.529.747-1.126 1.149-1.608l.08-.095.092-.084a3.43 3.43 0 012.06-.887 3.559 3.559 0 011.059.08l.036.008.023.007h.003l.002.001s.002 0-.477 1.786l.479-1.786.208.058.19.102c.964.516 1.238 1.406 1.31 1.876a2.9 2.9 0 01-.008.903l-.003.018v.005l-1.858-.37 1.857.371-.01.054-.3 1.19c-.058.292-.065.459-.062.547a.286.286 0 00.016.107v.001c.013.03.043.095.154.263.043.066.088.131.144.214l.058.084c.08.118.174.257.274.412.623.97.684 1.902.68 2.499v.026l.238.078.103.032.153.049c.076.024.173.056.267.09.11-.202.407-.636.945-.636.702 0 .99.987.99.987.275 1.838-.98 8.013-2.794 9.164-1.386.88-2.413-.427-3.176-2.437zM8.72 12.868c.118-.119.47-.37 1.136-.445a4.337 4.337 0 012.228.365c.623.276 1.053.908 1.233 1.667.088.371.104.731.066 1.025-.04.31-.128.465-.169.511-.05.058-.228.157-.721.053a3.417 3.417 0 01-.764-.266l-.006-.003a.936.936 0 00-.861 1.662h.001l.003.002.008.004.024.012a4.888 4.888 0 00.34.152c.215.086.52.194.866.267.615.13 1.75.23 2.52-.652.37-.424.548-.98.615-1.501a4.789 4.789 0 00-.1-1.697c-.268-1.128-.976-2.362-2.297-2.948a6.208 6.208 0 00-3.195-.513c-.619.07-1.211.242-1.69.504l-.02-.006h-.004c-1.183-.338-3.536-1.01-2.956-2.17.44-.88 1.643-.807 3.275-.234.663.232 1.584.647 2.453 1.051.27.125.534.25.784.367l.974.454c.693-.832.962-1.29 1.2-1.695.163-.278.312-.53.573-.862l.025-.032a9.902 9.902 0 01.146-.18.895.895 0 01.02-.017c.642-.567 1.389-.36 1.389-.36.427.228.318.806.318.806l-.296 1.178c-.284 1.386.03 1.845.547 2.6.09.133.188.275.29.433.412.643.392 1.26.377 1.765-.01.324-.019.602.09.809.224.425 1.06.69 1.61.862.132.042.247.078.333.11l.059.023c-.078.24-.148.489-.218.737-.313 1.103-.623 2.202-1.55 2.53-.632.225-1.263.214-1.71.156-.786-.17-1.716-.379-2.066-.495-.363-.135-.871-.25-1.424-.377-1.316-.3-2.883-.656-3.331-1.462a.975.975 0 01-.125-.447c-.026-.74.234-1.404.234-1.404s-.403.002-.685-.27a.853.853 0 01-.238-.431c-.03-.13-.042-.28-.025-.44.008 0 .012-.008.012-.028 0-.234.234-.702.702-1.17z\"></path><path d=\"M14.077.604a.936.936 0 01.315 1.285c-.355.584-.561 1.181-.786 2.081a.936.936 0 11-1.816-.454c.243-.971.504-1.778 1.002-2.598a.936.936 0 011.285-.314z\"></path></svg>", "supabase": "<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\"><path fill=\"#3FCF8E\" d=\"M11.9 1.036c-.015-.986-1.26-1.41-1.874-.637L.764 12.05C-.33 13.427.65 15.455 2.409 15.455h9.579l.113 7.51c.014.985 1.259 1.408 1.873.636l9.262-11.653c1.093-1.375.113-3.403-1.645-3.403h-9.642z\"/></svg>"};
+const SK={"claude": [["Written", "Design_Your_App_UI", "Friendly_Robot", "Project", "activities_on", "Checkmark"], ["Brain_Neural_Network", "Community", "Tasks", "Review", "1_Module", "Presentation"]]};
+const SI={"claude": ["Written", "Design_Your_App_UI", "Project", "activities_on", "Tasks", "Help_Desk", "Checkmark", "Deploying_Backend_Apps_Local_VPS_or_Render", "Teaching", "Project", "Tasks", "AI_Chatbot_Assistant", "Default_Avatar", "Brain_Neural_Network", "Help_Desk", "Deploying_Backend_Apps_Local_VPS_or_Render", "Diamond", "Design_Your_App_UI", "1_Module", "Friendly_Robot", "activities_on", "Inprogress", "Checkmark", "Challenge_up"]};
+const CAPC=[{"en": "Turn a client brief into a PRD", "ar": "حوّل متطلبات العميل إلى وثيقة منتج"}, {"en": "Wireframes, prototypes and Figma handoff", "ar": "تصميمات مبدئية ونماذج أولية وتسليم Figma"}, {"en": "Set up the project and Git", "ar": "تجهيز المشروع وGit"}, {"en": "Build feature by feature", "ar": "البناء خاصية بخاصية"}, {"en": "Add logic and a Supabase database", "ar": "إضافة المنطق وقاعدة بيانات Supabase"}, {"en": "Find bugs and AI hallucinations", "ar": "اكتشاف الأخطاء وهلوسات الذكاء الاصطناعي"}, {"en": "Protect data and test quality", "ar": "حماية البيانات واختبار الجودة"}, {"en": "Deploy and hand off to the client", "ar": "النشر والتسليم للعميل"}, {"en": "Map how a real app works", "ar": "افهم كيف يعمل تطبيق حقيقي"}, {"en": "Model the database and ERD", "ar": "تصميم قاعدة البيانات ومخطط العلاقات"}, {"en": "SQL, CRUD and performance", "ar": "SQL وCRUD والأداء"}, {"en": "Connect APIs and Gemini", "ar": "ربط الـAPI وGemini"}, {"en": "Sign-in, roles and permissions", "ar": "تسجيل الدخول والأدوار والصلاحيات"}, {"en": "Business rules, Skills and MCP", "ar": "قواعد العمل وSkills وMCP"}, {"en": "Security audit and integration tests", "ar": "تدقيق أمني واختبارات تكامل"}, {"en": "CI/CD, launch and portfolio", "ar": "CI/CD والإطلاق ومعرض الأعمال"}, {"en": "Validate your startup idea", "ar": "تحقق من فكرة شركتك الناشئة"}, {"en": "Architecture and UI in Google Stitch", "ar": "المعمارية والواجهة في Google Stitch"}, {"en": "CLAUDE.md, specs and branches", "ar": "CLAUDE.md والمواصفات والفروع"}, {"en": "Build Skills and subagents", "ar": "بناء Skills ووكلاء فرعيين"}, {"en": "Smart integrations through MCP", "ar": "تكاملات ذكية عبر MCP"}, {"en": "Automate and test end to end", "ar": "الأتمتة والاختبار الشامل"}, {"en": "Threat model and production checks", "ar": "نمذجة التهديدات وفحوص الإنتاج"}, {"en": "Launch and face the jury", "ar": "الإطلاق والوقوف أمام لجنة التحكيم"}];
+
+const PRJ={claude:[[
+ {n:"Pharaoh's Hall",ar:"قاعة الفرعون",s:{en:"S1–3",ar:"حصص 1–3"},h:{en:"Pharaoh's Hall · a museum website",ar:"قاعة الفرعون · موقع متحف"},d:{en:"A multi-page site for a small Cairo museum, taken from client brief to PRD, Figma design and a first release built with Claude Code: home, a filterable collection, a story page for every artifact and an era timeline.",ar:"موقع متعدد الصفحات لمتحف صغير في القاهرة، من متطلبات العميل إلى وثيقة المنتج وتصميم Figma وأول إصدار مبني بـClaude Code: الرئيسية، ومجموعة قابلة للتصفية، وصفحة لقصة كل قطعة، وخط زمني للعصور."},img:"pharaohs-hall.webp"},
+ {n:"TechFest 2027",s:{en:"S4–5",ar:"حصص 4–5"},h:{en:"TechFest 2027 · a school event app",ar:"TechFest 2027 · تطبيق فعالية مدرسية"},d:{en:"Built feature by feature from a finished design: an agenda filtered by track, sign-in, registration with confirmation codes, a personal schedule and an organizer view, with business rules and a Supabase database.",ar:"مبني خاصية بخاصية من تصميم جاهز: جدول مفلتر حسب المسار، وتسجيل دخول، وتسجيل بأكواد تأكيد، وجدول شخصي، وصفحة للمنظّم، مع قواعد العمل وقاعدة بيانات Supabase."},img:"techfest.webp"},
+ {n:"ShopEase V1",s:{en:"S6–8",ar:"حصص 6–8"},h:{en:"ShopEase V1 · an online store",ar:"ShopEase V1 · متجر إلكتروني"},d:{en:"An e-commerce site that students debug, test, secure and hand off to the client, ready for production.",ar:"متجر إلكتروني يتتبع الطلاب أخطاءه ويختبرونه ويؤمّنونه ثم يسلّمونه للعميل جاهزًا للإنتاج."},img:"shopease-v1.webp"}],[
+ {n:"CineSeat",s:{en:"S9–12",ar:"حصص 9–12"},h:{en:"CineSeat · a VOX-style cinema booking app",ar:"CineSeat · تطبيق حجز سينما على غرار VOX"},d:{en:"Seat booking for a Maadi cinema in English and Arabic: pick exact seats held for five minutes, get a booking code, and ask Gemini what to watch. The database itself makes double booking impossible.",ar:"حجز مقاعد لسينما في المعادي بالعربية والإنجليزية: اختر مقعدك بالضبط ويُحجز لك خمس دقائق، واحصل على كود الحجز، واسأل Gemini ماذا تشاهد. قاعدة البيانات نفسها تمنع حجز المقعد مرتين."},img:"cineseat.jpg",link:"https://cineseat-snowy.vercel.app"},
+ {n:"FoodDash",s:{en:"S13–16",ar:"حصص 13–16"},img:"fooddash.webp"}],null]};
+let pj=0;
+let lang="en",qi=0,score=0,picks=[],lvl=0;
+try{lang=localStorage.getItem("is-lang")||"en"}catch(e){}
+const app=document.getElementById("app");
+const PT={"claude": {"lead": {"en": "A new course where students direct AI like professionals and build real, live products with Claude.", "ar": "كورس جديد يوجّه فيه الطلاب الذكاء الاصطناعي مثل المحترفين، ويبنون منتجات حقيقية تعمل على الإنترنت باستخدام Claude."}, "mp": {"en": "The course follows a 20 / 60 / 20 method. Students plan first, direct AI through the heavy lifting, then test and review the result themselves.", "ar": "يتبع الكورس منهجية 20 / 60 / 20: يخطط الطلاب أولًا، ثم يوجّهون الذكاء الاصطناعي في الجزء الأكبر من العمل، ثم يختبرون النتيجة ويراجعونها بأنفسهم."}, "mn": 0, "stop3": "Deploying_Backend_Apps_Local_VPS_or_Render", "foot": {"en": "© 2026 iSchool · AI Product Engineering with Claude Roadmap", "ar": "© 2026 آي سكول · خريطة كورس هندسة المنتجات بالذكاء الاصطناعي مع Claude"}, "title": {"en": "AI Product Engineering with Claude · iSchool Roadmap", "ar": "هندسة المنتجات بالذكاء الاصطناعي مع Claude · خريطة آي سكول"}, "faqI": {"en": "Everything you need to know about the course: how sessions work, devices and tools, how your child learns with AI, and what they will build.", "ar": "كل ما تحتاج معرفته عن الكورس: نظام الحصص، والأجهزة والأدوات، وكيف يتعلم طفلك مع الذكاء الاصطناعي، وما الذي سيبنيه."}}};
+const P1=k=>PT[ONLY][k];
+const L=o=>o==null?"":(typeof o==="string"?o:(o[lang]??o.en));
+const t=k=>T[lang][k];
+const arw='<svg class="arr" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+function home(){
+ const cards=[ONLY].map(k=>{const c=C[k];return `<article class="card track">
+  <img class="ill" src="${c.ill}" alt="">
+  <span class="tag">${L(c.tag)}</span><h3>${L(c.name)}</h3>
+  <div><p class="sub">${L(c.sub)}</p>
+  <div class="lvls">${c.levels.map((l,i)=>`<div class="lv"><i>${t("level")} ${i+1}</i><span>${L(l.r)}</span></div>`).join("")}</div>
+  <div class="chips">${c.stats[lang].slice(0,3).map(s=>`<span class="chip">${s}</span>`).join("")}</div></div>
+  <a class="btn b-blue" href="#${c.hash}">${t("open")} ${arw}</a></article>`}).join("");
+ const tools=[ONLY].map(k=>{const c=C[k],x=c.tool;return `<article class="card tool">
+  <div class="logos">${x.logos.map(([k,n])=>`<figure class="lg"><span>${LG[k]}</span><figcaption>${n}</figcaption></figure>`).join("")}</div><div><small class="tag" style="color:${c.color};font-weight:600;font-size:13px">${L(c.name)}</small><h3>${x.name}</h3></div>
+  <p>${L(x.d)}</p><ul>${x.b[lang].map(b=>`<li>${b}</li>`).join("")}</ul>
+  <p class="bf"><b>${t("bestfor")}:</b> ${L(x.bf)}</p></article>`}).join("");
+ const meth=[ONLY].map(k=>{const c=C[k],m=c.meth[lang];return `<div class="mrow"><h3><img src="${c.ill}" alt="" width="28" height="28">${L(c.name)}</h3>
+  <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div>`}).join("");
+ return `<section class="hero"><div class="wrap">
+  <div>
+   <h1>${t("h1a")} <span class="hl">${t("h1b")}</span></h1>
+   <p class="lead">${L(P1("lead"))}</p>
+   <div class="ctas"><a class="btn b-orange" href="#${C[ONLY].hash}">${t("open")} ${arw}</a><button class="btn b-ghost" data-go="courses">${lang==="ar"?"تعرّف على الكورس":"About the course"}</button></div>
+  </div>
+  <div class="map" aria-hidden="true">
+   <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M18 22 C 55 10, 92 20, 82 45 S 30 60, 30 82" fill="none" stroke="#FFD700" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="0.1 4.2" vector-effect="non-scaling-stroke" style="stroke-width:7px"/></svg>
+   <div class="stop s1"><div class="disc"><img src="assets/Design_Your_App_UI.svg" alt=""></div><small>${t("stops")[0]}</small></div>
+   <div class="stop s2"><div class="disc"><img src="assets/Friendly_Robot.svg" alt=""></div><small>${t("stops")[1]}</small></div>
+   <div class="stop s3"><div class="disc"><img src="assets/${P1("stop3")}.svg" alt=""></div><small>${t("stops")[2]}</small></div>
+  </div></div></section>
+
+
+ <section class="band"><div class="wrap">
+  <div class="sh"><h2>${t("mh")}</h2><p>${L(P1("mp"))}</p></div>
+  <div class="meth">${meth}</div>
+  <div class="mnote">${t("mn")[ONLY].map(([a,b])=>`<span><b>${a}:</b> ${b}</span>`).join("")}</div>
+ </div></section>
+
+ <section class="band alt" id="courses"><div class="wrap">
+  <div class="sh"><h2>${lang==="ar"?"كورس واحد، 24 حصة.":"One course, 24 sessions."}</h2><p>${lang==="ar"?"24 حصة عملية على 3 مستويات، وكل مستوى ينتهي بمشروع مكتمل يصلح لمعرض الأعمال.":"24 hands-on sessions over 3 levels, and every level ends in a finished, portfolio-ready project."}</p></div>
+  <div class="grid2 one">${cards}</div></div></section>
+
+ <section class="band"><div class="wrap">
+  <div class="sh"><h2>${lang==="ar"?"الأداة التي تقود الرحلة.":"The tool that powers the journey."}</h2><p>${lang==="ar"?"يتعلم الطلاب الأدوات الأساسية للكورس بعمق، ثم يستخدمونها في مشاريع حقيقية لعملاء.":"Students learn the course's core tools in depth, then use them on real client-style projects."}</p></div>
+  <div class="grid2 one">${tools}</div></div></section>
+
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta">
+  <div><h2>${t("ch")}</h2><p>${lang==="ar"?"افتح الكورس لترى الحصص الـ24، والأدوات، وما يبنيه الطلاب في كل مستوى.":"Open the course to see all 24 sessions, the tools, and what students build at every level."}</p>
+  <div class="ctas"><a class="btn b-orange" href="#${C[ONLY].hash}">${t("open")}</a><button class="btn b-ghost" data-car>${lang==="ar"?"المستقبل المهني":"Careers after the course"}</button><a class="btn b-ghost" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a></div></div>
+  <img src="assets/Deploying_Backend_Apps_Local_VPS_or_Render.svg" alt=""></div></div></section>`;
+}
+
+function quiz(){}
+
+function course(k){
+ const c=C[k],m=c.meth[lang],lv=c.levels[lvl];
+ const tools=c.tools.map(([k,n,d])=>`<div class="tl"><span class="tlg">${LG[k]}</span><b>${n}</b><span>${L(d)}</span></div>`).join("");
+ const conc=c.concepts.map(([h,d])=>`<div class="cc"><b>${L(h)}</b><span>${L(d)}</span></div>`).join("");
+ const sk=(key,ic)=>`<div class="card sk"><h3><img src="assets/${ic}.svg" alt="">${t(key)}</h3><ul>${c.skills[key][lang].map((s,i)=>`<li><img src="assets/${SK[k][key==="tech"?0:1][i]}.svg" alt="">${s}</li>`).join("")}</ul></div>`;
+ const road=c.levels.map((l,i)=>`<button role="tab" aria-selected="${i===lvl}" data-lvl="${i}"><small>${t("level")} ${i+1} · ${lang==="ar"?"الحصص":"Sessions"} ${i*8+1}–${i*8+8}</small><b>${L(l.r)}</b></button>`).join("");
+ const p=lv.p;
+ const media=p.media?`<div class="pm ${p.media.length>1?"two":""} ${p.media[0][2]}">${p.media.map(([src,cap,kind])=>`<figure class="${kind}"><div class="fr">${kind==="web"?`<i class="dots"><b></b><b></b><b></b></i>`:""}<img src="${src}" alt="${L(cap)}" loading="lazy"></div><figcaption>${L(cap)}</figcaption></figure>`).join("")}</div>`:"";
+ const proj=`<div class="card proj">${media}<span style="font-weight:600;font-size:14px;opacity:.9">${t("project")}</span><h3>${L(p.h)}</h3><p>${L(p.d)}</p>
+  ${p.items?`<div class="pl">${p.items.map(([a,b])=>`<div class="pi"><b>${L(a)}</b>${L(b)}</div>`).join("")}</div>`:""}
+  ${p.link?`<a href="${p.link}" target="_blank" rel="noopener">${t("live")}: ${p.link.replace("https://","")} ↗</a>`:""}</div>`;
+ const sess=lv.s.map((x,i)=>{const n=lvl*8+i;return `<li class="ti ${i%2?"r":"l"}"><span class="node">${n+1}</span><div class="box"><img src="assets/${SI[k][n]}.svg" alt=""><div><h4>${L(x[0])}</h4><p>${(L(CAPC[n]))}</p></div></div></li>`}).join("");
+ return `<section class="chero wide"><div class="wrap"><div>
+  <div class="crumb"><button data-home>${t("home")}</button><span>${t("cmeta")} · ${L(c.tag).split(" · ")[1]}</span></div>
+  <h1>${L(c.name)}</h1><p class="sub">${L(c.sub)}</p><p class="intro">${L(c.intro)}</p>
+  <div class="stats">${c.stats[lang].map(s=>`<span>${s}</span>`).join("")}</div>
+  ${(()=>{const f=`ischool-${c.hash}-roadmap-${lang}.pdf`,on=location.hostname.endsWith("github.io");return on?`<a class="btn b-orange pdfbtn" href="assets/pdf/${f}" download="${f}">`:`<a class="btn b-orange pdfbtn" href="https://ischool-courses.github.io/ai-roadmap/assets/pdf/${f}" target="_blank" rel="noopener">`})()}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>${lang==="ar"?"حمّل خريطة الكورس PDF":"Download roadmap (PDF)"}</a></div>
+  ${(`<div class="shot"><i class="dots"><b></b><b></b><b></b></i><span class="url">fooddash-blond.vercel.app</span><img src="assets/fooddash-hero.png" alt="FoodDash app built by students in Level 2"></div>`)}</div></section>
+
+ <section class="band"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"عدّة العمل":"The toolkit"}</h2><p>${lang==="ar"?"الأدوات الأساسية التي يتقنها الطلاب خلال الكورس.":"The core tools students master across the course."}</p></div><div class="tools">${tools}</div></div></section>
+
+ <section class="band alt"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"المنهجية: 20 / 60 / 20":"The method: 20 / 60 / 20"}</h2><p>${t("mp")}</p></div>
+  <div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div></div></section>
+
+ <section class="band"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"ما الذي سيفهمه الطالب بعمق":"What students come to understand"}</h2></div><div class="concepts">${conc}</div></div></section>
+
+ <section class="band alt"><div class="wrap"><div class="sh"><h2>${lang==="ar"?"12 مهارة تبقى معهم":"Twelve skills that stay with them"}</h2></div><div class="skills">${sk("tech","Tasks")}${sk("soft","Community")}</div></div></section>
+
+ <section class="band" id="road"><div class="wrap"><div class="sh"><h2>${t("roadH")}</h2><p>${t("roadP")}</p></div>
+  <div class="road" role="tablist">${road}</div>
+  <ol class="tline">${sess}<li class="tend">${lvl<2?`<button data-lvl="${lvl+1}">${lang==="ar"?"التالي: المستوى ":"Next: Level "}${lvl+2} ${arw}</button>`:`<span>${t("capK")} ↓</span>`}</li></ol></div></section>
+
+ ${(()=>{const l=c.levels[lvl],PS=PRJ[k][lvl],P=PS?PS[Math.min(pj,PS.length-1)]:null,h=P&&P.h?P.h:l.p.h,dd=P&&P.d?P.d:l.p.d,lk=P?(P.link||(P.h?"":l.p.link)):l.p.link;
+  const vid=(v,po,tall,cap)=>`<div class="fr film ${tall?"tallf":""}"><div class="pl"><video src="assets/${v}.mp4" poster="assets/${po}.jpg" autoplay muted loop playsinline controls preload="metadata" aria-label="${L(h)}"></video></div><small>${L(cap)}</small></div>`;
+  const web=(img)=>`<div class="fr"><i class="dots"><b></b><b></b><b></b></i><img src="assets/${img}" alt="${L(h)}"></div>`;
+  const med=(web(P?P.img:["shopease-v1","fooddash","shopease-v2"][lvl]+".webp"));
+  return `<section class="band" style="padding-top:0" id="deliv"><div class="wrap"><div class="capx">
+  <div class="capxt" role="tablist">${c.levels.map((x,i)=>`<button role="tab" aria-selected="${i===lvl}" data-lvl="${i}">${t("level")} ${i+1}</button>`).join("")}</div>
+  <article class="cl one">${med}
+   <div class="clb"><span class="lvb">${t("project")} · ${t("level")} ${lvl+1} · ${L(l.r)}</span>
+   ${PS?`<div class="pjt" role="tablist" aria-label="${lang==="ar"?"مشاريع هذا المستوى":"Projects in this level"}">${PS.map((x,i)=>`<button role="tab" aria-selected="${x===P}" data-pj="${i}"><b>${lang==="ar"&&x.ar?x.ar:x.n}</b><span>${L(x.s)}</span></button>`).join("")}</div>`:""}
+   <h3>${L(h)}</h3><p>${L(dd)}</p>
+   ${!PS&&l.p.items?`<div class="pis">${l.p.items.map(([a,b])=>`<div><b>${L(a)}</b><span>${L(b)}</span></div>`).join("")}</div>`:""}
+   ${lk?`<a class="btn b-blue" href="${lk}" target="_blank" rel="noopener">${t("live")} ↗</a>`:""}</div></article></div></div></section>`})()}
+
+ <section class="band alt"><div class="wrap other"><div><h2>${lang==="ar"?"عندك سؤال، أو تريد معرفة ما بعد الكورس؟":"Questions, or curious where the course leads?"}</h2><p style="color:var(--mute);margin-top:8px;max-width:640px">${lang==="ar"?"اقرأ أسئلة أولياء الأمور، أو شاهد الأدوار والمجالات والعمل الحر بعد الكورس.":"Read the parents' FAQ, or see the roles, fields and freelance work the course leads to."}</p></div>
+  <div class="ctas"><a class="btn b-blue" href="#faq">${lang==="ar"?"أسئلة أولياء الأمور":"Parents' FAQ"}</a><button class="btn b-line" data-car="${k}">${lang==="ar"?"المستقبل المهني":"Careers after the course"}</button></div></div></section>`;
+}
+
+const SITE={"claude": "https://ischool-courses.github.io/ai-product-engineering/"}[ONLY];
+const DK={en:{road:"Course roadmap",ov:"Course overview",meth:"How every session works · 20 / 60 / 20",conc:"Core concepts",tk:"The toolkit",sk:"Skills students build",sess:"Sessions",proj:"Level project",watch:"Watch the film",visit:"Open the live product",click:"Click the image to open it",full:"See the full interactive roadmap",scan:"Scan or click to open the site",page:"Page"},
+ar:{road:"خريطة الكورس",ov:"نظرة عامة على الكورس",meth:"كيف تسير كل حصة · 20 / 60 / 20",conc:"المفاهيم الأساسية",tk:"عدّة العمل",sk:"المهارات التي يكتسبها الطلاب",sess:"الحصص",proj:"مشروع المستوى",watch:"شاهد الفيلم",visit:"افتح المنتج المنشور",click:"اضغط على الصورة لفتحها",full:"شاهد الخريطة التفاعلية كاملة",scan:"امسح الكود أو اضغط لفتح الموقع",page:"صفحة"}};
+function deck(k){
+ const c=C[k],d=DK[lang],m=c.meth[lang],N=7,url=SITE+"#"+c.hash;
+ const ft=(n)=>`<footer class="dft"><img src="assets/logo-primary.svg" alt="iSchool"><span>${L(c.name)}</span><span>${d.page} ${n} / ${N}</span></footer>`;
+ const head=(lbl,h)=>`<header class="dh"><span class="lbl">${lbl}</span>${h?`<h2>${h}</h2>`:""}</header>`;
+ const shots=([["pdf-shopease-v1.jpg","https://shopease-v2.pages.dev","web"],["pdf-fooddash.jpg","https://fooddash-blond.vercel.app","web"],["pdf-shopease-v2.jpg","https://shopease-v2.pages.dev","web"]]);
+ const cover=`<section class="sl cover"><div class="cvl"><img class="cvlogo" src="assets/iSchool_Logo_W.svg" alt="iSchool"><span class="eb">${d.road}</span><h1>${L(c.name)}</h1><p class="sub">${L(c.sub)}</p>
+  <div class="stats">${c.stats[lang].map(s=>`<span>${s}</span>`).join("")}</div>
+  <a class="cvlink" href="${url}"><img src="assets/qr-${c.hash}.svg" alt="QR code"><span><b>${d.full}</b>${url.replace("https://","")}</span></a></div>
+  <div class="cvr">${(`<div class="shot"><i class="dots"><b></b><b></b><b></b></i><span class="url">fooddash-blond.vercel.app</span><img src="assets/fooddash-hero.png" alt=""></div>`)}</div></section>`;
+ const ov=`<section class="sl">${head(d.ov,L(c.sub))}<div class="dbody"><p class="dint">${L(c.intro)}</p>
+  <h3 class="dsub">${d.meth}</h3><div class="mbar"><div class="mseg m1"><b>20%</b><span>${m[0]}</span></div><div class="mseg m2"><b>60%</b><span>${m[1]}</span></div><div class="mseg m3"><b>20%</b><span>${m[2]}</span></div></div>
+  <h3 class="dsub">${d.conc}</h3><div class="concepts">${c.concepts.map(([h,x])=>`<div class="cc"><b>${L(h)}</b><span>${L(x)}</span></div>`).join("")}</div></div>${ft(2)}</section>`;
+ const sk=(key)=>`<div class="dsk"><h3 class="dsub">${t(key)}</h3><ul>${c.skills[key][lang].map((s,i)=>`<li><img src="assets/${SK[k][key==="tech"?0:1][i]}.svg" alt="">${s}</li>`).join("")}</ul></div>`;
+ const tk=`<section class="sl">${head(d.tk+" · "+d.sk,"")}<div class="dbody dtk"><div><h3 class="dsub">${d.tk}</h3><div class="dtools">${c.tools.map(([x,n,dd])=>`<div class="tl"><span class="tlg">${LG[x]}</span><b>${n}</b><span>${L(dd)}</span></div>`).join("")}</div></div>
+  <div class="dskw">${sk("tech")}${sk("soft")}</div></div>${ft(3)}</section>`;
+ const EXT={claude:{0:[["pharaohs-thumb.jpg",SITE+"#product-engineering",lang==="ar"?"قاعة الفرعون":"Pharaoh's Hall",2],["techfest-thumb.jpg",SITE+"#product-engineering","TechFest 2027",2]],1:[["cineseat.jpg","https://cineseat-snowy.vercel.app","CineSeat",1]]}};
+ const lvs=c.levels.map((l,i)=>{const [img,link,kind]=shots[i],ex=(EXT[k][i]||[]);
+  const ses=l.s.map((x,j)=>{const n=i*8+j;return `<li><span class="node">${n+1}</span><img src="assets/${SI[k][n]}.svg" alt=""><div><h4>${L(x[0])}</h4><p>${(L(CAPC[n]))}</p></div></li>`}).join("");
+  return `<section class="sl">${head(`${t("level")} ${i+1} · ${d.sess} ${i*8+1}–${i*8+8}`,L(l.t))}<div class="dbody dlv">
+  <div><p class="drole">${L(l.r)}</p><ol class="dses">${ses}</ol></div>
+  <aside class="dproj ${ex.length?"hasx":""}"><span class="lvb">${d.proj}</span><a class="dshot ${kind}" href="${link}"><img src="assets/${img}" alt="${L(l.p.h)}">${kind==="web"?`<i class="dots"><b></b><b></b><b></b></i>`:`<span class="play">▶</span>`}</a>
+   <h3>${L(l.p.h)}</h3><p>${L(l.p.d)}</p>${l.p.items?`<div class="chips">${l.p.items.map(([a])=>`<span class="chip">${L(a)}</span>`).join("")}</div>`:""}
+   ${ex.map(([im,lk,nm,w])=>`<a class="dmore" href="${lk}"><img src="assets/${im}" alt=""><span><b>${nm}</b>${w===2?(lang==="ar"?"شاهد الجولة في الخريطة":"See the walkthrough on the roadmap"):w?d.visit:d.watch} ↗</span></a>`).join("")}
+   <a class="dlink" href="${link}">${kind==="web"?d.visit:d.watch} ↗<small>${link.replace("https://","")}</small></a></aside></div>${ft(4+i)}</section>`}).join("");
+ const end=`<section class="sl dend"><div class="dendl"><span class="k">${t("capK")}</span><h2>${L(c.cap.h)}</h2><p>${L(c.cap.d)}</p><div class="chips">${c.cap.w.map(x=>`<span class="chip">${x}</span>`).join("")}</div></div>
+  <a class="dqr" href="${url}"><img src="assets/qr-${c.hash}.svg" alt="QR code"><b>${d.full}</b><span>${d.scan}</span><small>${url.replace("https://","")}</small></a>
+  <img class="endlogo" src="assets/iSchool_Logo_W.svg" alt="iSchool"></section>`;
+ return `<div class="deck">${cover}${ov}${tk}${lvs}${end}</div>`;
+}
+const FQC=[["all",{en:"All questions",ar:"كل الأسئلة"}],["gen",{en:"The course & format",ar:"الكورس ونظام الدراسة"}],["learn",{en:"Learning with AI",ar:"التعلم بالذكاء الاصطناعي"}],["setup",{en:"Devices & tools",ar:"الأجهزة والأدوات"}],["safe",{en:"Safety & ethics",ar:"الأمان والأخلاقيات"}],["prog",{en:"Projects & progress",ar:"المشاريع والمتابعة"}]];
+const FQ={"claude": [["gen", {"en": "What is the AI Product Engineering course?", "ar": "ما هو كورس هندسة المنتجات بالذكاء الاصطناعي؟"}, {"en": "<b>AI Product Engineering with Claude</b> teaches students to plan, build, test and launch real digital products, such as websites and apps, by directing Claude and Claude Code.", "ar": "<b>هندسة المنتجات بالذكاء الاصطناعي مع Claude</b> يعلّم الطلاب تخطيط وبناء واختبار وإطلاق منتجات رقمية حقيقية مثل المواقع والتطبيقات، من خلال توجيه Claude وClaude Code."}], ["gen", {"en": "How are the sessions delivered?", "ar": "كيف تُقدَّم الحصص؟"}, {"en": "Every session is <b>60 minutes, one-to-one</b> with an iSchool tutor.", "ar": "كل حصة مدتها <b>60 دقيقة، بشكل فردي (طالب واحد مع المدرّب)</b> مع مدرّب من آي سكول."}], ["gen", {"en": "How long is the course?", "ar": "ما مدة الكورس؟"}, {"en": "The course has <b>24 sessions in 3 levels of 8</b>. Every level ends with a finished project, so your child completes something real every 8 sessions.", "ar": "الكورس فيه <b>24 حصة على 3 مستويات، 8 حصص لكل مستوى</b>. وكل مستوى ينتهي بمشروع مكتمل، فيُنجز طفلك عملًا حقيقيًا كل 8 حصص."}], ["gen", {"en": "Does my child need coding experience?", "ar": "هل يحتاج طفلي إلى خبرة في البرمجة؟"}, {"en": "No. The course needs only basic computer skills and has no coding prerequisites.", "ar": "لا. الكورس يحتاج فقط مهارات أساسية في استخدام الكمبيوتر ولا يشترط أي خبرة برمجية."}], ["learn", {"en": "If AI does the work, what does my child actually learn?", "ar": "إذا كان الذكاء الاصطناعي يقوم بالعمل، فماذا يتعلم طفلي فعلًا؟"}, {"en": "The course follows a <b>20 / 60 / 20</b> method. In the first 20% of the work, your child thinks and plans: requirements and designs. In the middle 60%, they direct AI to do the heavy building. In the last 20%, they test, review and fix the result themselves. The AI is the tool; your child makes the decisions and is responsible for the quality.", "ar": "يتبع الكورس منهجية <b>20 / 60 / 20</b>. في أول 20% من العمل يفكّر طفلك ويخطط: المتطلبات والتصميمات. وفي الـ60% الوسطى يوجّه الذكاء الاصطناعي لينفّذ البناء. وفي آخر 20% يختبر النتيجة ويراجعها ويصلحها بنفسه. فالذكاء الاصطناعي أداة، وطفلك هو من يتخذ القرارات ويتحمل مسؤولية الجودة."}], ["learn", {"en": "Will my child learn to code in the Claude course?", "ar": "هل سيتعلم طفلي البرمجة في كورس Claude؟"}, {"en": "Your child will learn how real software works rather than typing every line by hand. That covers project structure, databases and SQL, APIs, sign-in and permissions, Git version control, testing, security and deployment. Claude Code writes much of the code under your child's direction, and your child must understand, test and approve what it builds.", "ar": "سيتعلم طفلك كيف تعمل البرمجيات الحقيقية بدلًا من كتابة كل سطر بيده. ويشمل ذلك هيكلة المشاريع وقواعد البيانات وSQL والـAPI وتسجيل الدخول والصلاحيات وإدارة النسخ بـGit والاختبار والأمان والنشر. يكتب Claude Code جزءًا كبيرًا من الكود بتوجيه من طفلك، وعلى طفلك أن يفهم ما بُني ويختبره ويعتمده."}], ["learn", {"en": "Isn't this just “vibe coding” or typing prompts?", "ar": "أليس هذا مجرد “برمجة عشوائية” أو كتابة أوامر؟"}, {"en": "No. In the Claude course, students write the requirements, user stories and designs <i>before</i> any code is written, and whole sessions cover the risks of careless AI coding, such as missing requirements, exposed passwords and security gaps.", "ar": "لا. في كورس Claude يكتب الطلاب المتطلبات وقصص المستخدم والتصميمات <i>قبل</i> كتابة أي كود، وهناك حصص كاملة عن مخاطر البرمجة العشوائية بالذكاء الاصطناعي مثل المتطلبات الناقصة وكشف كلمات المرور والثغرات الأمنية."}], ["learn", {"en": "How does the course keep my child thinking critically about AI?", "ar": "كيف يحافظ الكورس على التفكير النقدي لطفلي تجاه الذكاء الاصطناعي؟"}, {"en": "Students learn that AI makes mistakes. The Claude course teaches them to spot AI “hallucinations”, read error messages, test every feature and only keep verified fixes.", "ar": "يتعلم الطلاب أن الذكاء الاصطناعي يخطئ. فكورس Claude يعلّمهم اكتشاف “هلوسات” الذكاء الاصطناعي وقراءة رسائل الأخطاء واختبار كل خاصية والاحتفاظ بالإصلاحات المؤكدة فقط."}], ["setup", {"en": "What device does my child need?", "ar": "ما الجهاز الذي يحتاجه طفلي؟"}, {"en": "A <b>laptop or desktop computer</b>. Tablets and phones are not suitable for the course, because students work with editors and design tools that need a full computer.", "ar": "<b>لابتوب أو كمبيوتر مكتبي</b>. التابلت والموبايل غير مناسبين للكورس، لأن الطلاب يعملون على محررات وأدوات تصميم تحتاج إلى كمبيوتر كامل."}], ["setup", {"en": "Do we need to pay for Claude or other AI tools?", "ar": "هل نحتاج إلى الدفع مقابل Claude أو غيره من أدوات الذكاء الاصطناعي؟"}, {"en": "No. <b>iSchool provides all the tool accounts</b> students need during the course, at no extra cost to families.", "ar": "لا. <b>توفّر آي سكول كل حسابات الأدوات</b> التي يحتاجها الطلاب خلال الكورس، دون أي تكلفة إضافية على الأسرة."}], ["setup", {"en": "Which tools will my child use?", "ar": "ما الأدوات التي سيستخدمها طفلي؟"}, {"en": "Claude, Claude Code, Claude Design, Figma, VS Code, Git and GitHub, Supabase, Google Stitch, the Gemini API, Bruno, Chrome DevTools, Lighthouse, n8n, Playwright, and Vercel or Netlify.", "ar": "Claude وClaude Code وClaude Design وFigma وVS Code وGit وGitHub وSupabase وGoogle Stitch وGemini API وBruno وChrome DevTools وLighthouse وn8n وPlaywright وVercel أو Netlify."}], ["setup", {"en": "Do we need to install any software?", "ar": "هل نحتاج إلى تثبيت أي برامج؟"}, {"en": "Most tools run in the web browser. The Claude course also uses free developer tools such as VS Code and Git on the computer, which students set up step by step in the early sessions.", "ar": "معظم الأدوات تعمل من المتصفح. ويستخدم كورس Claude أيضًا أدوات مطوّرين مجانية مثل VS Code وGit على الكمبيوتر، يجهّزها الطلاب خطوة بخطوة في الحصص الأولى."}], ["safe", {"en": "Does the course teach responsible use of AI?", "ar": "هل يعلّم الكورس الاستخدام المسؤول للذكاء الاصطناعي؟"}, {"en": "Yes, as part of the content itself. The Claude course covers <b>protecting personal data, keeping passwords and keys secret, and security testing</b>. Students learn that they are responsible for what they publish.", "ar": "نعم، كجزء من المحتوى نفسه. فكورس Claude يغطي <b>حماية البيانات الشخصية والحفاظ على سرية كلمات المرور والمفاتيح واختبارات الأمان</b>. ويتعلم الطلاب أنهم مسؤولون عما ينشرونه."}], ["safe", {"en": "Do the projects use real customers or real payments?", "ar": "هل تستخدم المشاريع عملاء حقيقيين أو مدفوعات حقيقية؟"}, {"en": "No. Projects are educational. For example, the ShopEase store clearly says it is a demo store: its products are fictional, orders are simulated and no real payments are taken.", "ar": "لا. المشاريع تعليمية. فمثلًا يوضّح متجر ShopEase أنه متجر تجريبي: منتجاته خيالية، والطلبات محاكاة، ولا تتم أي مدفوعات حقيقية."}], ["prog", {"en": "What will my child have at the end of each level?", "ar": "ماذا سيكون لدى طفلي في نهاية كل مستوى؟"}, {"en": "A live, published product every level: three portfolio projects in Level 1, a cinema booking app and a Talabat-style delivery app in Level 2, and their own startup product in Level 3, presented to an engineering jury.", "ar": "منتج منشور على الإنترنت في كل مستوى: ثلاثة مشاريع في المستوى الأول، وتطبيق حجز سينما وتطبيق توصيل على غرار طلبات في المستوى الثاني، ومنتج شركته الناشئة في المستوى الثالث يعرضه أمام لجنة تحكيم هندسية."}], ["prog", {"en": "How can I follow what my child is learning?", "ar": "كيف أتابع ما يتعلمه طفلي؟"}, {"en": "Every session produces a concrete output, such as a product document or a design, and every level ends with a project you can open. The course page on this site lists all 24 sessions, and you can download the full roadmap as a PDF from the top of the course page.", "ar": "كل حصة تنتج مخرجًا ملموسًا، مثل وثيقة منتج أو تصميم، وكل مستوى ينتهي بمشروع يمكنك فتحه. وتعرض صفحة الكورس على هذا الموقع الحصص الـ24 كاملة، ويمكنك تحميل الخريطة كاملة بصيغة PDF من أعلى صفحة الكورس."}], ["prog", {"en": "Can I see examples of student projects?", "ar": "هل يمكنني رؤية أمثلة لمشاريع الطلاب؟"}, {"en": "Yes. Open the course page and pick a level in the final project card. You can try the live apps, such as CineSeat, FoodDash and ShopEase.", "ar": "نعم. افتح صفحة الكورس واختر مستوى من بطاقة المشروع النهائي. يمكنك تجربة التطبيقات المنشورة مثل CineSeat وFoodDash وShopEase."}]]}[ONLY];
+let fqCat="all";
+function faq(){
+ const ar=lang==="ar";
+ return `<section class="chero fqh"><div class="wrap fqw"><div><div class="crumb"><button data-home>${t("home")}</button><span>${ar?"أسئلة أولياء الأمور":"Parents' FAQ"}</span></div>
+  <h1>${ar?"أسئلة يطرحها أولياء الأمور":"Questions parents ask"}</h1><p class="intro">${L(P1("faqI"))}</p>
+  <label class="fqs"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="fqq" type="search" placeholder="${ar?"ابحث في الأسئلة...":"Search questions..."}" aria-label="${ar?"ابحث في الأسئلة":"Search questions"}"></label></div>
+  <div class="art"><img src="assets/Help_Desk.svg" alt=""></div></div></section>
+ <section class="band"><div class="wrap">
+  <div class="fqc" role="tablist">${FQC.map(([k,n])=>`<button role="tab" data-fq="${k}" aria-selected="${k===fqCat}">${L(n)}</button>`).join("")}</div>
+  <div class="fql">${FQC.slice(1).map(([k,n])=>`<div class="fqg" data-g="${k}" ${fqCat!=="all"&&fqCat!==k?"hidden":""}><h2>${L(n)}</h2>${FQ.filter(q=>q[0]===k).map(q=>`<details class="fqi"><summary>${L(q[1])}<i aria-hidden="true">+</i></summary><div>${L(q[2])}</div></details>`).join("")}</div>`).join("")}
+   <p class="fqn" hidden>${ar?"لا توجد أسئلة مطابقة. جرّب كلمة أخرى.":"No matching questions. Try another word."}</p></div>
+ </div></section>
+ <section class="band" style="padding-top:0"><div class="wrap"><div class="cta"><div><h2>${ar?"عندك سؤال آخر؟":"Still have a question?"}</h2><p>${ar?"تواصل مع مستشار آي سكول الخاص بك، أو استكشف تفاصيل الكورس.":"Contact your iSchool advisor, or explore the course in detail."}</p>
+  <div class="ctas"><a class="btn b-orange" href="#${C[ONLY].hash}">${L(C[ONLY].name)}</a><button class="btn b-ghost" data-car>${ar?"المستقبل المهني":"Careers after the course"}</button></div></div><img src="assets/AI_Chatbot_Assistant.svg" alt=""></div></div></section>`;
+}
+function fqFilter(){const q=(document.getElementById("fqq")?.value||"").trim().toLowerCase();let any=0;
+ document.querySelectorAll(".fqg").forEach(g=>{let n=0;const catOk=fqCat==="all"||g.dataset.g===fqCat;
+  g.querySelectorAll(".fqi").forEach(d=>{const ok=catOk&&(!q||d.textContent.toLowerCase().includes(q));d.hidden=!ok;if(ok)n++;if(q&&ok)d.open=true});
+  g.hidden=!n;any+=n});
+ const e=document.querySelector(".fqn");if(e)e.hidden=!!any}
+const CR2={
+claude:{roles:[
+ {n:{en:"AI product engineer",ar:"مهندس منتجات بالذكاء الاصطناعي"},d:{en:"Plans the features, directs AI coding agents, then tests and ships the result.",ar:"يخطط الخصائص ويوجّه وكلاء البرمجة الذكية ثم يختبر النتيجة ويطلقها."},m:["shopease-v2.webp","web","https://shopease-v2.pages.dev"],c:{en:"ShopEase V2 with its AI shopping assistant · Level 3",ar:"ShopEase V2 مع مساعد التسوق الذكي · المستوى 3"},lv:[3,14,20],r:[1,3,4,14,19,20,21,24]},
+ {n:{en:"Full-stack web developer",ar:"مطوّر ويب متكامل"},d:{en:"Builds the whole product: screens, database, APIs, sign-in and deployment.",ar:"يبني المنتج كاملًا: الشاشات وقاعدة البيانات والـAPI وتسجيل الدخول والنشر."},m:["fooddash.webp","web","https://fooddash-blond.vercel.app"],c:{en:"FoodDash delivery app · Level 2",ar:"تطبيق التوصيل FoodDash · المستوى 2"},lv:[5,12,24],r:[3,4,5,10,11,12,13,16]},
+ {n:{en:"Product manager",ar:"مدير منتج"},d:{en:"Turns a business problem into a clear plan and decides what gets built first.",ar:"يحوّل مشكلة العمل إلى خطة واضحة ويقرر ما يُبنى أولًا."},m:["shopease-v1.webp","web","https://shopease-v2.pages.dev"],c:{en:"ShopEase storefront, built to a client's PRD · Level 1",ar:"متجر ShopEase المبني وفق وثيقة العميل · المستوى 1"},lv:[1,9,17],r:[1,2,8,9,17,18,24]},
+ {n:{en:"QA and security engineer",ar:"مهندس جودة وأمان"},d:{en:"Finds the bugs and security gaps in AI-built apps before real users do.",ar:"يكتشف الأخطاء والثغرات في التطبيقات المبنية بالذكاء الاصطناعي قبل المستخدمين."},m:["fooddash-hero.png","web","https://fooddash-blond.vercel.app"],c:{en:"FoodDash, tested and secured · Level 2",ar:"FoodDash بعد الاختبار والتأمين · المستوى 2"},lv:[6,15,23],r:[6,7,15,16,22,23]},
+ {n:{en:"Startup founder",ar:"مؤسس شركة ناشئة"},d:{en:"Takes an idea from problem to live product, then pitches it to a jury.",ar:"ينقل الفكرة من المشكلة إلى منتج منشور ثم يعرضها أمام لجنة تحكيم."},m:["shopease-v2.webp","web","https://shopease-v2.pages.dev"],c:{en:"The founder's product, launched · Level 3",ar:"منتج المؤسس بعد الإطلاق · المستوى 3"},lv:[8,16,24],r:[1,8,16,17,18,23,24]}],
+ asks:[
+ {f:{en:"Café owner",ar:"صاحب كافيه"},q:{en:"Can you build us a simple site with our menu and a way to book a table?",ar:"ممكن تعمل لنا موقع بسيط فيه المنيو وطريقة لحجز ترابيزة؟"},a:{en:"Yes. A three-page site with your menu and a booking form, live on its own link.",ar:"أكيد. موقع من ثلاث صفحات فيه المنيو ونموذج حجز، منشور على رابط خاص به."},s:4,img:"pdf-shopease-v1.jpg"},
+ {f:{en:"Event organizer",ar:"منظم فعاليات"},q:{en:"We register workshop seats on paper and rooms keep overflowing.",ar:"بنسجل مقاعد الورش على الورق والقاعات بتتزحم كل مرة."},a:{en:"A registration app with seat limits and time-clash rules, saved in a real database.",ar:"تطبيق تسجيل بعدد مقاعد محدد وقواعد تمنع تعارض المواعيد، محفوظ في قاعدة بيانات حقيقية."},s:5,img:"pdf-fooddash.jpg"},
+ {f:{en:"Online store",ar:"متجر إلكتروني"},q:{en:"Our store was built fast with AI. Is it actually safe?",ar:"متجرنا اتعمل بسرعة بالذكاء الاصطناعي. هل هو آمن فعلًا؟"},a:{en:"A security and quality review: exposed keys, broken permissions and edge cases, all tested and fixed.",ar:"مراجعة أمان وجودة: مفاتيح مكشوفة وصلاحيات معطوبة وحالات حدّية، وكلها مختبرة ومُصلحة."},s:7,img:"pdf-shopease-v1.jpg"},
+ {f:{en:"Gym owner",ar:"صاحب جيم"},q:{en:"We answer the same questions all day. Can a website do it for us?",ar:"بنرد على نفس الأسئلة طول اليوم. ممكن الموقع يرد بدالنا؟"},a:{en:"An AI assistant on your site that answers from your real schedule and prices.",ar:"مساعد ذكي على موقعك يرد من مواعيدك وأسعارك الحقيقية."},s:21,img:"pdf-shopease-v2.jpg"}]}
+};
+const CRO={
+claude:{roles:[
+["Friendly_Robot",{en:"AI product engineer",ar:"مهندس منتجات بالذكاء الاصطناعي"},{en:"Plans features, directs AI coding agents like Claude Code, then tests and ships the result. The core of the whole course.",ar:"يخطط الخصائص ويوجّه وكلاء البرمجة الذكية مثل Claude Code، ثم يختبر النتيجة ويطلقها. وهو جوهر الكورس كله."},"L1–L3"],
+["Project",{en:"Full-stack web developer (AI-assisted)",ar:"مطوّر ويب متكامل (بمساعدة الذكاء الاصطناعي)"},{en:"Builds websites and web apps end to end: frontend, database, APIs, sign-in and deployment.",ar:"يبني المواقع وتطبيقات الويب من البداية للنهاية: الواجهة وقاعدة البيانات والـAPI وتسجيل الدخول والنشر."},"L2"],
+["Written",{en:"Junior product manager",ar:"مدير منتج مبتدئ"},{en:"Turns a business problem into a PRD, user stories and an MVP scope, and decides what gets built first.",ar:"يحوّل مشكلة العمل إلى وثيقة منتج وقصص مستخدم ونطاق منتج أولي، ويقرر ما يُبنى أولًا."},"L1, L3"],
+["Checkmark",{en:"QA and test engineer",ar:"مهندس اختبار وجودة"},{en:"Finds bugs before users do, with acceptance, integration and end-to-end tests using tools like Playwright.",ar:"يكتشف الأخطاء قبل المستخدمين، باختبارات القبول والتكامل والاختبارات الشاملة بأدوات مثل Playwright."},"L1–L3"],
+["activities_on",{en:"AI automation and integration specialist",ar:"أخصائي أتمتة وتكامل بالذكاء الاصطناعي"},{en:"Connects tools through APIs, MCP and n8n so businesses save hours of manual work.",ar:"يربط الأدوات عبر الـAPI وMCP وn8n لتوفير ساعات من العمل اليدوي على الشركات."},"L3"],
+["Help_Desk",{en:"Web security and quality reviewer",ar:"مراجع أمان وجودة لمواقع الويب"},{en:"Audits AI-built apps for exposed keys, broken access control and data leaks, a growing need as more apps are built with AI.",ar:"يدقق التطبيقات المبنية بالذكاء الاصطناعي بحثًا عن المفاتيح المكشوفة وثغرات الصلاحيات وتسريب البيانات، وهي حاجة متزايدة مع انتشار البناء بالذكاء الاصطناعي."},"L1–L3"],
+["Deploying_Backend_Apps_Local_VPS_or_Render",{en:"Startup founder",ar:"مؤسس شركة ناشئة"},{en:"Takes an idea from problem to live product, then pitches it, exactly what Level 3 rehearses with the engineering jury.",ar:"ينقل الفكرة من المشكلة إلى منتج منشور ثم يعرضها، وهو بالضبط ما يتدرّب عليه الطالب في المستوى الثالث أمام لجنة التحكيم."},"L3"]],
+fields:[["Wallet",{en:"E-commerce and online stores",ar:"التجارة الإلكترونية والمتاجر"},"ShopEase"],["Design_Your_App_UI",{en:"Delivery apps and marketplaces",ar:"تطبيقات التوصيل والأسواق الإلكترونية"},"FoodDash"],["Schedule",{en:"Events and booking systems",ar:"الفعاليات وأنظمة الحجز"},"TechFest · CineSeat"],["Journey",{en:"Tourism, culture and museums",ar:"السياحة والثقافة والمتاحف"},"Pharaoh's Hall"],["Deploying_Backend_Apps_Local_VPS_or_Render",{en:"Startups and SaaS products",ar:"الشركات الناشئة ومنتجات SaaS"},"L3"],["1_Module",{en:"EdTech and learning platforms",ar:"تكنولوجيا التعليم ومنصات التعلم"},""]],
+gigs:{en:["A website or landing page for a local business","Setting up a small online store","A booking or registration web app for an event, clinic or gym","Adding an AI assistant to an existing website","Automating a repetitive workflow with n8n","Testing and fixing an app someone built quickly with AI"],ar:["موقع أو صفحة هبوط لمشروع محلي","تجهيز متجر إلكتروني صغير","تطبيق ويب للحجز أو التسجيل لفعالية أو عيادة أو جيم","إضافة مساعد ذكي لموقع قائم","أتمتة مهمة متكررة باستخدام n8n","اختبار وإصلاح تطبيق بناه شخص بسرعة بالذكاء الاصطناعي"]}}
+};
+const GIG={
+claude:{pf:{en:"6 live products",ar:"6 منتجات منشورة"},items:[
+ [{en:"A website or landing page for a local business",ar:"موقع أو صفحة هبوط لمشروع محلي"},"pdf-fooddash.jpg","Claude Code · Vercel",8,"https://fooddash-blond.vercel.app"],
+ [{en:"A small online store, set up and live",ar:"متجر إلكتروني صغير جاهز ومنشور"},"pdf-shopease-v1.jpg","Claude Code · Supabase",6,"https://shopease-v2.pages.dev"],
+ [{en:"A booking or registration web app",ar:"تطبيق ويب للحجز أو التسجيل"},"@Schedule","Supabase · Claude Code",5,""],
+ [{en:"An AI assistant added to an existing website",ar:"مساعد ذكي يُضاف لموقع قائم"},"pdf-shopease-v2.jpg","Gemini API · MCP",21,"https://shopease-v2.pages.dev"],
+ [{en:"A repetitive workflow, automated",ar:"أتمتة مهمة متكررة"},"@activities_on","n8n · Webhooks",22,""],
+ [{en:"Testing and fixing an app built fast with AI",ar:"اختبار وإصلاح تطبيق بُني بسرعة بالذكاء الاصطناعي"},"@Checkmark","Playwright · Lighthouse",7,""]]}
+};
+const ASKIC={claude:["Design_Your_App_UI","Schedule","Help_Desk","AI_Chatbot_Assistant"]};
+let crK=ONLY,crI=0,crAsk=0,crAuto=true,crTimer=null;
+const sTitle=(k,n)=>L(C[k].levels[Math.floor((n-1)/8)].s[(n-1)%8][0]);
+function crMedia(m,cap){const [src,kind,link,poster]=m;const isV=src.endsWith(".mp4");
+ const el=isV?`<video src="assets/${src}" ${poster?`poster="assets/${poster}"`:""} autoplay muted loop playsinline preload="metadata"></video>`:`<img src="assets/${src}" alt="">`;
+ return `<a class="crm ${kind}" href="${link}" target="_blank" rel="noopener"><span class="crmf">${kind==="web"?`<i class="dots"><b></b><b></b><b></b></i>`:""}${el}</span><span class="crmc">${L(cap)}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>`}
+function careers(){
+ const ar=lang==="ar",c=C[crK],R=CR2[crK],role=R.roles[crI];
+ const lines=[0,1,2].map(i=>`<div class="mline l${i+1}"><span class="mlab">${t("level")} ${i+1}</span><div class="mst">${[...Array(8)].map((_,j)=>{const n=i*8+j+1;return `<button class="stn" data-stn="${n}" aria-label="${ar?"الحصة":"Session"} ${n}: ${sTitle(crK,n)}"><b>${n}</b></button>`}).join("")}</div></div>`).join("");
+ const wall=[...CR2[ONLY].roles.map(r=>[r.m,r.c])].filter((x,i,a)=>a.findIndex(y=>y[0][0]===x[0][0])===i);
+ const tile=([m,cp])=>{const [src,kind,link,poster]=m;const v=src.endsWith(".mp4");return `<a class="wt ${kind}" href="${link}" target="_blank" rel="noopener" tabindex="-1">${v?`<video src="assets/${src}" poster="assets/${poster}" muted loop playsinline preload="none"></video>`:`<img src="assets/${src}" alt="" loading="lazy">`}<span>${L(cp)}</span></a>`};
+ const half=Math.ceil(wall.length/2),rowA=wall.slice(0,half),rowB=wall.slice(half);
+ return `<section class="crh" style="--n:${R.roles.length}"><div class="crpin"><div class="wrap">
+  <div class="crsw"><div class="crtx">
+   <h1><span class="crpre">${ar?"مهارات هذا الكورس تقود إلى أدوار مثل":"Skills from this course lead to roles like"}</span><span class="crrole" id="crRole" aria-live="polite"><span>${L(role.n)}</span></span></h1>
+   <p class="crd" id="crDesc">${L(role.d)}</p>
+    </div><div class="crstage" id="crStage">${crMedia(role.m,role.c)}</div></div>
+  <div class="crdots" role="tablist" aria-label="${ar?"اختر دورًا":"Choose a role"}">${R.roles.map((r,i)=>`<button role="tab" data-ri="${i}" aria-selected="${i===crI}" aria-label="${L(r.n)}"><i></i></button>`).join("")}<span class="crcount" id="crCount">${crI+1} / ${R.roles.length}</span></div>
+  <span class="crhint" aria-hidden="true">${ar?"مرّر لأسفل لرؤية باقي الأدوار":"Scroll to see more roles"}<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span></div></div></section>
+
+ <section class="crwall"><div class="wrap"><h2>${ar?"هذا معرض أعمال. يبنيه طفلك في 24 حصة.":"This is a portfolio. Your child builds one in 24 sessions."}</h2>
+  <p>${ar?"أعمال حقيقية من الكورس. اضغط على أي عمل لتجربته أو مشاهدته.":"Real work from the course. Tap any piece to try it or watch it."}</p></div>
+  <div class="wrow" data-dir="1"><div class="wtrack">${rowA.map(tile).join("")}${rowA.map(tile).join("")}</div></div>
+  <div class="wrow" data-dir="-1"><div class="wtrack">${rowB.map(tile).join("")}${rowB.map(tile).join("")}</div></div></section>
+
+
+ ${(()=>{const O=CRO[crK];return `
+ <section class="band crjobs"><div class="wrap"><div class="crjh"><h2>${ar?"الأدوار والوظائف":"Jobs and roles"}</h2><p>${ar?"أدوار تستخدم ما يتعلمه الطالب مباشرة. يوضح الوسم المستوى الذي يبني مهارات كل دور.":"Roles that use what students learn, directly. The tag shows which level builds the skills for each one."}</p></div>
+  <ul class="jl">${O.roles.map(([ic,n,d,lv])=>`<li><img src="assets/${ic}.svg" alt=""><h3>${L(n)}</h3><p>${L(d)}</p><span class="jlv">${ar?"المستوى "+lv.replace(/L/g,"").replace(", "," و"):lv.replace(/L/g,"Level ").replace("–Level ","–")}</span></li>`).join("")}</ul></div></section>
+ <section class="crfields"><div class="wrap"><h2>${ar?"مجالات العمل":"Business fields"}</h2><p>${ar?"قطاعات تحتاج هذه المهارات، ومشاريع الكورس نفسها مأخوذة منها.":"Industries that need these skills. The course's own projects come from them."}</p>
+  <ul class="fw">${O.fields.map(([ic,n,ex])=>`<li tabindex="0"><img src="assets/${ic}.svg" alt=""><b>${L(n)}</b>${ex?`<small>${ar?"في الكورس: ":"In the course: "}${ex.replace(/L3/,ar?"المستوى 3":"Level 3")}</small>`:""}</li>`).join("")}</ul></div></section>
+ <section class="band alt crfree"><div class="wrap frx"><div class="fxl"><h2>${ar?"العمل الحر":"Freelancing"}</h2><p class="frl">${ar?"هكذا يمكن أن يبدو أول ملف عمل حر لطفلك: خدمات حقيقية، كل واحدة منها تعلّمها في حصة محددة من الكورس.":"This is what your child's first freelance profile could look like: real services, each one taught in a specific session of the course."}</p>
+  <div class="fxn"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.01"/></svg><div><b>${ar?"العمل الحر قبل سن 18":"Freelancing under 18"}</b>
+   <p>${ar?"معظم المنصات تشترط 18 سنة على الأقل، ومنها Upwork ومستقل. أما Fiverr فيسمح لمن هم بين 13 و17 سنة فقط من خلال حساب يملكه ويديره أحد الوالدين أو ولي الأمر.":"Most platforms require you to be at least 18, including Upwork and Mostaql. Fiverr allows ages 13 to 17 only through an account owned and managed by a parent or guardian."}</p>
+   <p>${ar?"قبل 18: ابنِ معرض أعمالك وجرّب مشاريع حقيقية لعائلتك أو مدرستك أو مشروع محلي بمشاركة ولي أمرك.":"Before 18: build the portfolio and try real projects for family, school or a local business with a parent involved."}</p></div></div></div>
+  <div class="prof" aria-label="${ar?"مثال لملف عمل حر":"Example freelance profile"}"><div class="prh"><span class="av"><img src="assets/Default_Avatar.svg" alt=""></span><div><b>${ar?"طالب آي سكول":"iSchool student"}</b><span>${L(c.name)}</span>
+   <div class="prst"><i>${L(GIG[crK].pf)}</i><i>${ar?"24 حصة":"24 sessions"}</i><i>${ar?"متاح للمشاريع الصغيرة":"Open to small projects"}</i></div></div></div>
+   <div class="prt">${ar?"الخدمات":"Services"}<small>${ar?"اضغط لرؤية مثال حقيقي":"Tap to see a real example"}</small></div>
+   <ul class="gigs">${GIG[crK].items.map(([n,img,tools,sn,link])=>{const ic=img.startsWith("@");const inner=`<span class="gth ${ic?"ic":""}"><img src="assets/${ic?img.slice(1)+".svg":img}" alt="" loading="lazy"></span><span><h3>${L(n)}</h3><span class="gmeta"><span>${tools}</span><span>${ar?"تتعلمها في":"Learned in"} <b>${ar?"الحصة":"Session"} ${sn}</b></span></span></span>${link?`<span class="gview">${ar?"شاهد المثال":"See example"} ${arw}</span>`:""}`;return `<li class="gig">${link?`<a href="${link}" target="_blank" rel="noopener">${inner}</a>`:`<div>${inner}</div>`}</li>`}).join("")}</ul></div></div></section>
+ <section class="band crask"><div class="wrap"><h2>${ar?"ما يطلبه العملاء، وما يسلّمه الطالب":"What clients ask for, and what students deliver"}</h2>
+  <div class="aw"><div class="alist" role="tablist">${R.asks.map((a,i)=>`<button role="tab" data-ask="${i}" aria-selected="${i===crAsk}"><img src="assets/${ASKIC[crK][i]}.svg" alt=""><b>${L(a.f)}</b><span>${L(a.q)}</span></button>`).join("")}</div>
+  <div class="athread" id="crThread" aria-live="polite"></div></div></div></section>
+ <section class="crafter"><div class="wrap"><h2>${ar?"بعد الكورس":"After the course"}</h2><p>${ar?"معرض الأعمال نفسه يفتح ثلاثة طرق.":"The same portfolio opens three paths."}</p>
+  <div class="paths">${[[ar?"ادرس وتخصص":"Study and specialize",ar?"ادخل الجامعة أو برنامجًا متقدمًا بمعرض أعمال جاهز يميّزك.":"Go into university or an advanced program with a portfolio that already sets you apart."],[ar?"تدرّب وتوظّف":"Intern and get hired",ar?"تقدّم لفرص التدريب والوظائف المبتدئة واعرض مشاريعك المنشورة.":"Apply for internships and junior roles, and show live projects instead of describing them."],[ar?"اعمل حرًا أو أسّس مشروعك":"Freelance or found",ar?"قدّم خدمات صغيرة لعملاء حقيقيين أو حوّل فكرتك إلى منتج أو وكالة.":"Offer small services to real clients, or turn an idea into a product or an agency."]].map(([h,d])=>`<div class="pth"><h3>${h}</h3><p>${d}</p></div>`).join("")}</div>
+  <p class="crnote">${ar?"الكورس يمنح الأساس ومعرض أعمال حقيقيًا. الوصول إلى وظيفة يعتمد أيضًا على السن والدراسة والممارسة المستمرة.":"The course gives the foundation and a real portfolio. Getting a job also depends on age, further study and continued practice."}</p>
+  <a class="btn b-orange" href="#${c.hash}">${ar?"شاهد خريطة الكورس كاملة":"See the full course roadmap"} ${arw}</a></div></section>`})()}`;
+}
+const RM=matchMedia("(prefers-reduced-motion: reduce)");
+function crSetRole(i,user){
+ const R=CR2[crK],role=R.roles[i];crI=i;if(user)crStop();
+ document.querySelectorAll("[data-ri]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.ri===i));
+ const rl=document.getElementById("crRole");if(!rl)return;
+ rl.innerHTML=`<span>${L(role.n)}</span>`;document.getElementById("crDesc").textContent=L(role.d);
+  const st=document.getElementById("crStage");st.innerHTML=crMedia(role.m,role.c);
+}
+function crRoute(){const R=CR2[crK],role=R.roles[crI],on=new Set(role.r);
+ document.getElementById("crMapRole").textContent=L(role.n);
+ document.querySelectorAll(".stn").forEach(b=>{const n=+b.dataset.stn,o=on.has(n);b.classList.toggle("on",o);b.style.setProperty("--d",o?role.r.indexOf(n):0)});
+ document.getElementById("crMapList").innerHTML=role.r.map(n=>`<li><b>${n}</b>${sTitle(crK,n)}</li>`).join("")}
+function crAskShow(i){const a=CR2[crK].asks[i];crAsk=i;const ar=lang==="ar";
+ document.querySelectorAll("[data-ask]").forEach(b=>b.setAttribute("aria-selected",+b.dataset.ask===i));
+ const th=document.getElementById("crThread");if(!th)return;
+ th.innerHTML=`<div class="bub in"><small>${L(a.f)}</small>${L(a.q)}</div><div class="bub typing" aria-hidden="true"><i></i><i></i><i></i></div>`;
+ setTimeout(()=>{if(crAsk!==i||!document.getElementById("crThread"))return;th.querySelector(".typing")?.remove();
+  th.insertAdjacentHTML("beforeend",`<div class="bub outb"><small>${ar?"طالب آي سكول":"iSchool student"}</small>${L(a.a)}</div><div class="deliv"><img src="assets/${a.img}" alt=""><div><span>${ar?"تتعلمها في":"Taught in"}</span><b>${ar?"الحصة":"Session"} ${a.s} · ${sTitle(crK,a.s)}</b></div></div>`)},RM.matches?0:900)}
+function crStop(){crAuto=false;clearInterval(crTimer);document.querySelector(".crh")?.classList.remove("auto");const p=document.getElementById("crPause");if(p){p.setAttribute("aria-pressed","true");p.textContent=lang==="ar"?"تشغيل التبديل التلقائي":"Resume auto-play"}}
+function crStart(){return;document.querySelector(".crh")?.classList.add("auto");crTimer=setInterval(()=>{const h=document.querySelector(".crh");if(!h||document.hidden)return;const r=h.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;crSetRole((crI+1)%CR2[crK].roles.length)},6500)}
+let crIO=null,crRaf=0;
+function crScroll(){const h=document.querySelector(".crh");if(!h)return;const tp=document.querySelector(".top");if(tp)document.documentElement.style.setProperty("--hh",tp.offsetHeight+"px");const n=CR2[crK].roles.length,r=h.getBoundingClientRect(),span=h.offsetHeight-innerHeight;
+ const p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));const i=Math.min(n-1,Math.floor(p*n*0.999));
+ h.classList.toggle("moved",p>0.02);if(i!==crI)crSetRole(i);
+ const c=document.getElementById("crCount");if(c)c.textContent=(crI+1)+" / "+n;
+ document.querySelectorAll(".crdots [data-ri]").forEach(b=>b.style.setProperty("--p",Math.min(1,Math.max(0,p*n-+b.dataset.ri))))}
+addEventListener("scroll",()=>{if(crRaf)return;crRaf=requestAnimationFrame(()=>{crRaf=0;crScroll()})},{passive:true});
+addEventListener("resize",()=>crScroll());
+function crGo(i){const h=document.querySelector(".crh");if(!h)return;const n=CR2[crK].roles.length,span=h.offsetHeight-innerHeight;scrollTo({top:h.getBoundingClientRect().top+scrollY+span*(i+0.5)/n,behavior:RM.matches?"auto":"smooth"})}
+function crInit(){crAskShow(crAsk);crScroll();
+ crIO?.disconnect();crIO=new IntersectionObserver(es=>es.forEach(e=>{e.target.classList.toggle("run",e.isIntersecting&&!RM.matches);e.target.querySelectorAll("video").forEach(v=>{if(e.isIntersecting&&!RM.matches)v.play().catch(()=>{});else v.pause()})}),{rootMargin:"80px"});
+ document.querySelectorAll(".wrow").forEach(r=>crIO.observe(r))}
+function view(){const h=location.hash.slice(1);return h===C[ONLY].hash?ONLY:h==="faq"?"faq":h==="careers"?"careers":"home"}
+let last="";
+function render(keep){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.getElementById("langBtn").textContent=t("lang");document.getElementById("navCourses").textContent=lang==="ar"?"الكورس":"The course";document.getElementById("navFaq").textContent=lang==="ar"?"الأسئلة":"FAQ";document.getElementById("navCar").textContent=lang==="ar"?"الوظائف":"Careers";document.getElementById("footTxt").textContent=L(P1("foot"));document.getElementById("fnav").innerHTML=[["#home",lang==="ar"?"الرئيسية":"Home"],["#"+C[ONLY].hash,L(C[ONLY].name)],["#careers",lang==="ar"?"الوظائف":"Careers"],["#faq",lang==="ar"?"الأسئلة الشائعة":"FAQ"]].map(([h,n])=>`<a href="${h}">${n}</a>`).join("");
+ const pm=location.hash.match(/^#pdf-(product-engineering|cinematography)-(en|ar)$/);
+ if(pm){lang=pm[2];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";document.body.classList.add("pdfm");app.innerHTML=deck(pm[1]==="cinematography"?"cinema":"claude");return}
+ const v=view();
+ document.title=v==="home"?L(P1("title")):v==="faq"?(lang==="ar"?"أسئلة أولياء الأمور · آي سكول":"Parents' FAQ · iSchool"):v==="careers"?(lang==="ar"?"المستقبل المهني · آي سكول":"Careers · iSchool"):L(C[v].name)+" · iSchool";
+ const y=scrollY;app.innerHTML=v==="home"?home():v==="faq"?faq():v==="careers"?careers():course(v);quiz();if(v==="faq")fqFilter();clearInterval(crTimer);if(v==="careers")crInit();
+ if(keep)scrollTo(0,y);else if(v!==last)scrollTo(0,0);last=v;
+}
+function goSec(id){const run=()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth"});if(view()!=="home"){history.pushState(null,"",location.pathname+location.search+"#home");render();setTimeout(run,60)}else run()}
+
+document.addEventListener("click",e=>{
+ const g=e.target.closest("[data-go]");if(g){goSec(g.dataset.go);return}
+ if(e.target.closest("[data-home]")){location.hash="home";return}
+ if(e.target.closest("[data-faq]")){location.hash="faq";return}
+ if(e.target.closest("[data-course]")){location.hash=C[ONLY].hash;return}
+ const cb=e.target.closest("[data-car]");if(cb){location.hash="careers";return}
+  const ri=e.target.closest("[data-ri]");if(ri){crGo(+ri.dataset.ri);return}
+ const ak=e.target.closest("[data-ask]");if(ak){crAskShow(+ak.dataset.ask);return}
+ if(e.target.closest("#crPause")){if(crAuto)crStop();else{crAuto=true;const p=document.getElementById("crPause");p.setAttribute("aria-pressed","false");p.textContent=lang==="ar"?"إيقاف التبديل التلقائي":"Pause auto-play";crStart()}return}
+ const sn=e.target.closest("[data-stn]");if(sn){document.getElementById("crMapRole").textContent=(lang==="ar"?"الحصة ":"Session ")+sn.dataset.stn+" · "+sTitle(crK,+sn.dataset.stn);return}
+ const fq=e.target.closest("[data-fq]");if(fq){fqCat=fq.dataset.fq;document.querySelectorAll("[data-fq]").forEach(b=>b.setAttribute("aria-selected",b===fq));fqFilter();return}
+ const l=e.target.closest("[data-lvl]");if(l){lvl=+l.dataset.lvl;pj=0;render(true);return}
+ const pjb=e.target.closest("[data-pj]");if(pjb){pj=+pjb.dataset.pj;render(true);return}
+});
+document.getElementById("langBtn").addEventListener("click",()=>{lang=lang==="en"?"ar":"en";try{localStorage.setItem("is-lang",lang)}catch(e){}render(true)});
+document.addEventListener("input",e=>{if(e.target.id==="fqq")fqFilter()});
+addEventListener("hashchange",()=>{lvl=0;render()});
+render();
+}
+</script>
+</body>
+</html>
